@@ -1,204 +1,349 @@
 ---
+import ObfuscatedEmail from "./ObfuscatedEmail.astro";
+
+/**
+ * Enquiry form.
+ * Prefill: links on the page can carry data-interest="free|quote|other" and
+ * data-topic="..."; cross-page links can use /?interest=quote&topic=...#contact.
+ * The API takes a single `message`, so structured fields are prepended to it.
+ */
+const intents = [
+  { value: "free", label: "Complimentary first session", button: "Request my free session" },
+  { value: "quote", label: "Quote for training", button: "Request a quote" },
+  { value: "other", label: "Something else", button: "Send enquiry" },
+];
+const audiences = ["University / educator", "Organisation / company", "Student / individual"];
+const groupSizes = ["1–10", "11–30", "31–100", "100+", "Not sure yet"];
+const WA = "https://wa.me/601131822616?text=Hi%20CyberBros%2C%20I%27d%20like%20to%20ask%20about%20your%20cybersecurity%20training.";
 ---
 
-<section id="contact" class="relative py-24 px-6 text-center bg-gradient-to-b from-black via-indigo-950/20 to-black border-t border-gray-800/50 overflow-hidden">
-  <!-- Glowing orbs -->
-  <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-  
-  <div class="relative max-w-3xl mx-auto z-10">
-    <!-- Section badge -->
-    <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 backdrop-blur-sm">
-      <span class="text-sm font-medium text-indigo-300">Get In Touch</span>
+<section id="contact" class="section scroll-mt-16">
+  <div class="container-x grid gap-x-16 gap-y-10 lg:grid-cols-12">
+    <!-- Intro (first on all screens) -->
+    <div class="lg:col-span-5">
+      <p class="eyebrow">Contact</p>
+      <h2 class="h-section mt-5">Book your free session or request a quote.</h2>
+      <p class="lead mt-5">
+        Tell us a little about your audience. We reply within one working day.
+      </p>
     </div>
-    
-    <h2 class="text-4xl md:text-5xl font-bold mb-4">
-      <span class="bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">
-        Let's Build a Safer Digital Future Together
-      </span>
-    </h2>
-    <p class="text-gray-300 mb-12 text-lg max-w-2xl mx-auto">
-      Interested in bringing cybersecurity awareness to your university or classroom? Let's connect and create a meaningful learning experience.
-    </p>
 
-    <form id="contactForm" class="grid gap-5 max-w-md mx-auto text-left">
-      <input 
-        type="text" 
-        name="name"
-        placeholder="Name" 
-        required
-        class="bg-gray-900/70 backdrop-blur-sm border border-gray-700/50 text-gray-100 rounded-lg px-5 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder-gray-400 transition-all hover:border-gray-600" 
-      />
-      <input 
-        type="email" 
-        name="email"
-        placeholder="Email" 
-        required
-        class="bg-gray-900/70 backdrop-blur-sm border border-gray-700/50 text-gray-100 rounded-lg px-5 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder-gray-400 transition-all hover:border-gray-600" 
-      />
-      <input 
-        type="text" 
-        name="institution"
-        placeholder="Institution / Organization" 
-        class="bg-gray-900/70 backdrop-blur-sm border border-gray-700/50 text-gray-100 rounded-lg px-5 py-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder-gray-400 transition-all hover:border-gray-600" 
-      />
-      <textarea 
-        name="message"
-        placeholder="Message" 
-        required
-        class="bg-gray-900/70 backdrop-blur-sm border border-gray-700/50 text-gray-100 rounded-lg px-5 py-3 h-32 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none placeholder-gray-400 transition-all hover:border-gray-600 resize-none"
-      ></textarea>
-      
-      <!-- Simple Privacy Consent -->
-      <label class="flex items-start gap-3 cursor-pointer group text-sm">
-        <input 
-          type="checkbox" 
-          name="consent"
-          id="consentCheckbox"
-          required
-          class="mt-0.5 w-4 h-4 text-indigo-600 bg-gray-800/70 border-gray-600 rounded focus:ring-indigo-500 focus:ring-2 cursor-pointer"
-        />
-        <span class="text-gray-300 group-hover:text-gray-200 transition">
-          I agree to CyberBros Security contacting me regarding my inquiry. We'll keep your info secure. <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 underline">Privacy Policy</a>. <span class="text-red-400">*</span>
-        </span>
-      </label>
-      
-      <div id="formMessage" class="hidden p-4 rounded-lg text-sm backdrop-blur-sm"></div>
-      
-      <button 
-        type="submit" 
-        id="submitBtn"
-        class="group relative bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-      >
-        <span class="relative z-10 flex items-center justify-center gap-2">
-          Send Message
-          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-        </span>
-        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      </button>
-    </form>
+    <!-- Form (second on mobile, right column on desktop) -->
+    <div id="enquiry" class="scroll-mt-20 lg:col-span-7 lg:row-span-2">
+      <form id="contactForm" class="card grid gap-5 p-6 sm:grid-cols-2 sm:p-8" novalidate>
+        <fieldset class="sm:col-span-2">
+          <legend class="label">What would you like? <span class="text-[#8a2c22]" aria-hidden="true">*</span></legend>
+          <div class="mt-1 grid gap-2 sm:grid-cols-3" role="radiogroup">
+            {intents.map((i) => (
+              <label class="intent-option">
+                <input type="radio" name="intent" value={i.value} data-button={i.button} required class="sr-only" />
+                <span>{i.label}</span>
+              </label>
+            ))}
+          </div>
+          <p class="field-error" data-error-for="intent">Please choose an option.</p>
+        </fieldset>
+
+        <div>
+          <label for="cf-name" class="label">Name <span class="text-[#8a2c22]" aria-hidden="true">*</span></label>
+          <input id="cf-name" type="text" name="name" required autocomplete="name" class="field" aria-describedby="err-name" />
+          <p id="err-name" class="field-error" data-error-for="name">Please enter your name.</p>
+        </div>
+        <div>
+          <label for="cf-email" class="label">Email <span class="text-[#8a2c22]" aria-hidden="true">*</span></label>
+          <input id="cf-email" type="email" name="email" required autocomplete="email" class="field" aria-describedby="err-email" />
+          <p id="err-email" class="field-error" data-error-for="email">Please enter a valid email address.</p>
+        </div>
+        <div>
+          <label for="cf-audience" class="label">I am a…</label>
+          <select id="cf-audience" name="audience" class="field field-select">
+            <option value="">Select</option>
+            {audiences.map((a) => <option value={a}>{a}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="cf-org" class="label">Institution / organisation</label>
+          <input id="cf-org" type="text" name="institution" autocomplete="organization" class="field" />
+        </div>
+        <div>
+          <label for="cf-phone" class="label">Phone / WhatsApp <span class="font-normal text-muted">(optional)</span></label>
+          <input id="cf-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" class="field" />
+        </div>
+        <div>
+          <label for="cf-size" class="label">Group size <span class="font-normal text-muted">(optional)</span></label>
+          <select id="cf-size" name="groupSize" class="field field-select">
+            <option value="">Select</option>
+            {groupSizes.map((g) => <option value={g}>{g}</option>)}
+          </select>
+        </div>
+
+        <input type="hidden" name="topic" id="cf-topic" />
+        <div id="cf-topic-chip" class="hidden sm:col-span-2 text-sm">
+          <span class="text-muted">Topic:</span> <span id="cf-topic-label" class="font-medium text-ink"></span>
+          <button type="button" id="cf-topic-clear" class="ml-2 text-accent underline underline-offset-2">change</button>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="cf-message" class="label">Anything else we should know? <span class="font-normal text-muted">(optional)</span></label>
+          <textarea id="cf-message" name="message" rows="4" class="field resize-y" placeholder="Preferred dates, topics, or the systems your team works with."></textarea>
+        </div>
+
+        <label class="flex items-start gap-3 text-sm sm:col-span-2">
+          <input type="checkbox" name="consent" id="consentCheckbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-[#cfd4db] accent-accent" aria-describedby="err-consent" />
+          <span>
+            I agree to CyberBros Security contacting me about this enquiry, as described in the
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2">Privacy Policy</a>.
+          </span>
+        </label>
+        <p id="err-consent" class="field-error -mt-3 sm:col-span-2" data-error-for="consent">Please tick the consent box so we can reply.</p>
+
+        <div id="formMessage" role="alert" class="hidden sm:col-span-2"></div>
+
+        <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <button type="submit" id="submitBtn" class="btn btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60">
+            Send enquiry
+          </button>
+          <p class="text-sm text-muted">No obligation. No payment details needed.</p>
+        </div>
+      </form>
+
+      <!-- Success state -->
+      <div id="formSuccess" class="card hidden p-6 sm:p-8" tabindex="-1">
+        <p class="eyebrow">Enquiry received</p>
+        <h3 class="mt-4 text-2xl font-semibold">Thank you<span id="successName"></span>.</h3>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed">We reply within one working day. Here is what happens next:</p>
+        <ol class="mt-6 border-t border-line">
+          <li class="flex gap-4 border-b border-line py-4"><span class="font-mono text-xs text-muted pt-1">01</span><span>We check trainer availability for your request.</span></li>
+          <li class="flex gap-4 border-b border-line py-4"><span class="font-mono text-xs text-muted pt-1">02</span><span>A short call or message to agree the scope, audience and format.</span></li>
+          <li class="flex gap-4 border-b border-line py-4"><span class="font-mono text-xs text-muted pt-1">03</span><span>We confirm a date, or send a tailored quotation.</span></li>
+        </ol>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href={WA} target="_blank" rel="noopener noreferrer" data-track-location="form_success" class="btn btn-secondary">Message us on WhatsApp</a>
+          <a href="/training" class="btn btn-secondary">Browse training programmes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct contact details -->
+    <div class="lg:col-span-5">
+      <dl class="space-y-6 border-t border-line pt-8 text-[0.9375rem]">
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-muted">Email</dt>
+          <dd class="mt-1"><ObfuscatedEmail email="contact@cyberbrosecurity.work" class="text-ink hover:text-accent" /></dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-muted">WhatsApp</dt>
+          <dd class="mt-1">
+            <a href={WA} target="_blank" rel="noopener noreferrer" data-track-location="contact" class="text-ink hover:text-accent">Message us on WhatsApp</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-muted">Based in</dt>
+          <dd class="mt-1 text-ink">Kuala Lumpur · delivering across Malaysia</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-muted">Registered business</dt>
+          <dd class="mt-1 text-ink">CyberBros Security · Reg. No. 202503291344 (IP0614976-P)</dd>
+        </div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<!-- Floating WhatsApp Button -->
-<a 
-  href="https://wa.me/601131822616?text=Hi%20CyberBros%2C%20I%27m%20interested%20in%20your%20cybersecurity%20training%20services."
+<!-- Desktop WhatsApp shortcut (mobile uses the sticky bar) -->
+<a
+  href={WA}
   target="_blank"
   rel="noopener noreferrer"
-  class="whatsapp-float group fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white px-6 py-4 rounded-full shadow-2xl hover:shadow-indigo-500/60 transition-all duration-300 hover:scale-110 border border-indigo-400/30"
-  title="Chat on WhatsApp"
+  data-track-location="float"
+  class="fixed bottom-5 right-5 z-40 hidden items-center gap-2 rounded-full border border-ink-line bg-ink px-4 py-3 text-sm font-medium text-white shadow-lg shadow-ink/20 hover:bg-ink-2 lg:inline-flex"
+  aria-label="Chat with us on WhatsApp"
 >
-  <svg class="w-6 h-6 transition-transform group-hover:rotate-12" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-  </svg>
-  <span class="hidden md:inline font-bold text-sm">Chat with us</span>
+  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.87 9.87 0 0 0 12.04 2Zm5.8 14.03c-.24.69-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.83-.12a16.7 16.7 0 0 1-1.660-.61c-2.920-1.260-4.830-4.200-4.970-4.400-.15-.19-1.190-1.580-1.190-3.020 0-1.430.75-2.140 1.020-2.430.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2.010.89 2.160.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.220 1.590 1.980 1.090.97 2.010 1.270 2.300 1.420.29.14.46.12.63-.08.17-.19.72-.84.91-1.130.19-.29.38-.24.65-.14.26.1 1.680.79 1.970.94.29.14.48.21.55.33.07.12.07.69-.17 1.370Z"/></svg>
+  WhatsApp
 </a>
 
 <style>
-  .whatsapp-float {
-    animation: fadeInUp 0.5s ease-out 1s both;
+  .intent-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cfd4db;
+    border-radius: 3px;
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 150ms, background-color 150ms;
   }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .intent-option:hover { border-color: var(--color-ink); }
+  .intent-option:has(input:checked) {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    font-weight: 500;
   }
-
-  .whatsapp-float:hover {
-    animation: none;
-  }
+  .intent-option:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .field-error { display: none; margin-top: 0.375rem; font-size: 0.8125rem; color: #8a2c22; }
+  .field-error.show { display: block; }
+  .field[aria-invalid="true"] { border-color: #b4483c; }
 </style>
 
 <script>
-  const form = document.getElementById('contactForm') as HTMLFormElement;
-  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement;
-  const formMessage = document.getElementById('formMessage') as HTMLDivElement;
+  const form = document.getElementById("contactForm") as HTMLFormElement | null;
+  const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement | null;
+  const formMessage = document.getElementById("formMessage") as HTMLDivElement | null;
+  const success = document.getElementById("formSuccess") as HTMLDivElement | null;
+  const topicInput = document.getElementById("cf-topic") as HTMLInputElement | null;
+  const topicChip = document.getElementById("cf-topic-chip");
+  const topicLabel = document.getElementById("cf-topic-label");
+  const track = (event: string, props: Record<string, string | undefined> = {}) =>
+    (window as any).cbTrack?.(event, props);
 
-  if (form && submitBtn && formMessage) {
-    form.addEventListener('submit', async (e) => {
+  const legacy: Record<string, string> = {
+    "complimentary first session": "free",
+    quotation: "quote",
+    "training programme": "quote",
+  };
+
+  const setButtonLabel = () => {
+    const checked = form?.querySelector<HTMLInputElement>('input[name="intent"]:checked');
+    if (submitBtn) submitBtn.textContent = checked?.dataset.button || "Send enquiry";
+  };
+
+  const prefill = (interest?: string | null, topic?: string | null) => {
+    if (!form) return;
+    if (interest) {
+      const v = legacy[interest.toLowerCase()] || interest.toLowerCase();
+      const radio = form.querySelector<HTMLInputElement>(`input[name="intent"][value="${v}"]`);
+      if (radio) radio.checked = true;
+      setButtonLabel();
+    }
+    if (topic && topicInput && topicChip && topicLabel) {
+      topicInput.value = topic;
+      topicLabel.textContent = topic;
+      topicChip.classList.remove("hidden");
+    }
+  };
+
+  // From the URL: /?interest=quote&topic=Thick%20Client%20Security#contact
+  const params = new URLSearchParams(location.search);
+  prefill(params.get("interest"), params.get("topic"));
+
+  // From same-page links: <a href="#contact" data-interest="free" data-topic="...">
+  document.querySelectorAll<HTMLAnchorElement>("a[data-interest], a[data-topic]").forEach((a) => {
+    a.addEventListener("click", () => prefill(a.dataset.interest, a.dataset.topic));
+  });
+
+  document.getElementById("cf-topic-clear")?.addEventListener("click", () => {
+    if (topicInput) topicInput.value = "";
+    topicChip?.classList.add("hidden");
+  });
+
+  form?.addEventListener("change", (e) => {
+    if ((e.target as HTMLInputElement).name === "intent") {
+      setButtonLabel();
+      form.querySelector('[data-error-for="intent"]')?.classList.remove("show");
+    }
+  });
+
+  let started = false;
+  form?.addEventListener("focusin", () => {
+    if (started) return;
+    started = true;
+    track("form_start");
+  });
+
+  const showError = (name: string, show: boolean) => {
+    form?.querySelector(`[data-error-for="${name}"]`)?.classList.toggle("show", show);
+    const input = form?.querySelector<HTMLInputElement>(`[name="${name}"]:not([type=radio])`);
+    if (input) input.setAttribute("aria-invalid", String(show));
+  };
+
+  const validate = () => {
+    if (!form) return false;
+    const fd = new FormData(form);
+    const errors: Record<string, boolean> = {
+      intent: !fd.get("intent"),
+      name: !String(fd.get("name") || "").trim(),
+      email: !(form.querySelector("#cf-email") as HTMLInputElement).checkValidity() || !String(fd.get("email") || "").trim(),
+      consent: !fd.get("consent"),
+    };
+    Object.entries(errors).forEach(([k, v]) => showError(k, v));
+    const first = Object.keys(errors).find((k) => errors[k]);
+    if (first) {
+      track("form_error", { label: first });
+      const el = form.querySelector<HTMLElement>(`[name="${first}"]`);
+      el?.focus();
+      return false;
+    }
+    return true;
+  };
+
+  ["name", "email", "consent"].forEach((n) =>
+    form?.querySelector(`[name="${n}"]`)?.addEventListener("input", () => showError(n, false))
+  );
+
+  if (form && submitBtn && formMessage && success) {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      
-      // Disable submit button
+      formMessage.classList.add("hidden");
+      if (!validate()) return;
+
+      const fd = new FormData(form);
+      const intentEl = form.querySelector<HTMLInputElement>('input[name="intent"]:checked');
+      const intentLabel = intentEl?.closest("label")?.textContent?.trim() || "";
+      const get = (k: string) => String(fd.get(k) || "").trim();
+
+      const lines = [
+        `Enquiry type: ${intentLabel}`,
+        get("audience") && `I am a: ${get("audience")}`,
+        get("topic") && `Topic: ${get("topic")}`,
+        get("groupSize") && `Group size: ${get("groupSize")}`,
+        get("phone") && `Phone / WhatsApp: ${get("phone")}`,
+        `Sent from: ${location.pathname}`,
+      ].filter(Boolean);
+      const message = `${lines.join("\n")}\n\n${get("message") || "(No additional message)"}`;
+
+      const label = submitBtn.textContent || "Send enquiry";
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
-      
-      // Hide previous messages
-      formMessage.classList.add('hidden');
-      
-      // Get form data
-      const formData = new FormData(form);
-      const consent = formData.get('consent');
-      
-      // Validate consent checkbox
-      if (!consent) {
-        formMessage.textContent = 'Please provide consent to process your personal data.';
-        formMessage.className = 'p-3 rounded-md text-sm bg-red-900 text-red-200 border border-red-700';
-        formMessage.classList.remove('hidden');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-        return;
-      }
-      
-      const data = {
-        name: formData.get('name') as string,
-        email: formData.get('email') as string,
-        institution: formData.get('institution') as string,
-        message: formData.get('message') as string,
-        consent: true,
-      };
-      
-      console.log('Submitting form data:', { ...data, email: '***' }); // Debug log
-      
+      submitBtn.textContent = "Sending…";
+
       try {
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(data),
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: get("name"),
+            email: get("email"),
+            institution: get("institution"),
+            message,
+            consent: true,
+          }),
         });
-        
-        console.log('Response status:', response.status); // Debug log
-        
-        let result;
-        try {
-          result = await response.json();
-        } catch (parseError) {
-          console.error('Failed to parse response:', parseError);
-          throw new Error('Invalid server response');
-        }
-        
+        let result: { error?: string } = {};
+        try { result = await response.json(); } catch { /* ignore */ }
+
         if (response.ok) {
-          // Success
-          formMessage.textContent = result.message || 'Message sent successfully! We\'ll get back to you soon.';
-          formMessage.className = 'p-3 rounded-md text-sm bg-green-900 text-green-200 border border-green-700';
-          form.reset();
+          track("form_submit", { interest: intentEl?.value, audience: get("audience"), topic: get("topic") });
+          const nameEl = document.getElementById("successName");
+          if (nameEl) nameEl.textContent = `, ${get("name").split(" ")[0]}`;
+          form.classList.add("hidden");
+          success.classList.remove("hidden");
+          success.focus();
         } else {
-          // Error
-          console.error('Server error:', result);
-          formMessage.textContent = result.error || 'Failed to send message. Please try again.';
-          formMessage.className = 'p-3 rounded-md text-sm bg-red-900 text-red-200 border border-red-700';
+          formMessage.textContent = result.error || "We couldn't send your enquiry. Please try again, or message us on WhatsApp.";
+          formMessage.className = "sm:col-span-2 rounded-sm border border-[#e7c1bd] bg-[#fbefee] px-4 py-3 text-sm text-[#8a2c22]";
         }
-      } catch (error) {
-        console.error('Network error:', error);
-        formMessage.textContent = 'Network error. Please check your connection and try again.';
-        formMessage.className = 'p-3 rounded-md text-sm bg-red-900 text-red-200 border border-red-700';
+      } catch {
+        formMessage.textContent = "Network error. Please check your connection and try again, or message us on WhatsApp.";
+        formMessage.className = "sm:col-span-2 rounded-sm border border-[#e7c1bd] bg-[#fbefee] px-4 py-3 text-sm text-[#8a2c22]";
       } finally {
-        // Re-enable submit button
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Message';
-        formMessage.classList.remove('hidden');
+        submitBtn.textContent = label;
       }
     });
-  } else {
-    console.error('Contact form elements not found');
   }
 </script>

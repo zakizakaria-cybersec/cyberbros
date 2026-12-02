@@ -3,48 +3,46 @@ import MainLayout from "../layouts/MainLayout.astro";
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
+import Topology from "../components/art/Topology.astro";
 ---
 
 <MainLayout
-  title="About CyberBros | Leading Cybersecurity Training Company Malaysia | University & SME Experts"
+  title="About CyberBros | Practitioner-Led Cybersecurity Training in Malaysia"
   description="CyberBros is a premier cybersecurity training provider in Malaysia, specializing in universities and SMEs. Based in Kuala Lumpur, we deliver expert security awareness, ethical hacking training, and secure coding education across Malaysia."
   keywords="cybersecurity company Malaysia, about CyberBros, cybersecurity training experts Malaysia, university security training, SME cybersecurity education, Kuala Lumpur training company, Malaysian cybersecurity education"
 >
   <Navigation />
   
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-gray-950 via-gray-900 to-black pt-32 pb-24 px-6 overflow-hidden">
+  <section class="relative pt-32 pb-24 px-6 overflow-hidden bg-paper">
     <!-- Decorative elements -->
     <div class="absolute inset-0 opacity-20">
-      <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-600 rounded-full filter blur-3xl"></div>
-      <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-600 rounded-full filter blur-3xl"></div>
     </div>
     
     <div class="max-w-5xl mx-auto text-center relative z-10">
-      <div class="inline-block mb-4 px-4 py-2 bg-indigo-600/20 border border-indigo-500/30 rounded-full">
-        <span class="text-indigo-400 text-sm font-semibold">🛡️ About CyberBros Malaysia</span>
+      <div class="inline-block mb-4 px-4 py-2 bg-accent-soft border border-line rounded-full">
+        <span class="text-accent text-sm font-semibold"> About CyberBros Malaysia</span>
       </div>
-      <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-        Leading Cybersecurity Services Provider in <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Malaysia</span>
+      <h1 class="h-display mb-6">
+        Practitioner-led cybersecurity training, based in Kuala Lumpur
       </h1>
-      <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+      <p class="text-xl text-body leading-relaxed max-w-3xl mx-auto">
         Empowering Malaysian universities and SMEs with expert cybersecurity training, security awareness programs, and hands-on education from Kuala Lumpur to nationwide.
       </p>
     </div>
   </section>
 
   <!-- Our Story Section -->
-  <section class="bg-black py-24 px-6">
+  <section class="bg-paper py-24 px-6">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-12">
-        <h2 class="text-4xl font-bold text-white mb-4">Cybersecurity Experts Serving Malaysia</h2>
-        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto"></div>
+        <h2 class="h-section mb-5">Cybersecurity Experts Serving Malaysia</h2>
       </div>
       
       <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-5 text-gray-300 leading-relaxed">
+        <div class="space-y-5 text-body leading-relaxed">
           <p class="text-lg">
-            CyberBros is Malaysia's trusted cybersecurity services provider, founded with a clear mission: to make cybersecurity training and services <span class="text-indigo-400 font-semibold">accessible, practical, and impactful</span> for universities, SMEs, and organizations across Kuala Lumpur, Selangor, and throughout Malaysia.
+            CyberBros Security is a Malaysian cybersecurity training practice, founded with a clear mission: to make cybersecurity training and services <span class="text-accent font-semibold">accessible, practical, and impactful</span> for universities, SMEs, and organizations across Kuala Lumpur, Selangor, and throughout Malaysia.
           </p>
           <p>
             As cybersecurity threats evolve, Malaysian universities and small-medium enterprises need expert training and professional security education services. Many educational institutions and businesses in Malaysia struggle to find practical, hands-on cybersecurity training that prepares their teams for real-world challenges.
@@ -56,39 +54,39 @@ import "../styles/global.css";
         </div>
         
         <div class="relative">
-          <div class="bg-gradient-to-br from-indigo-600/20 to-purple-600/20 border border-indigo-500/30 rounded-2xl p-8 backdrop-blur-sm">
+          <div class="border border-line rounded p-8 bg-paper">
             <div class="space-y-6">
               <div class="flex items-start space-x-4">
-                <div class="bg-indigo-600 rounded-lg p-3 flex-shrink-0">
-                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="bg-accent-soft text-accent rounded p-3 flex-shrink-0">
+                  <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-white font-semibold mb-1">Vision</h3>
-                  <p class="text-gray-400 text-sm">A cybersecurity-aware academic community in Malaysia</p>
+                  <h3 class="text-ink font-semibold mb-1">Vision</h3>
+                  <p class="text-muted text-sm">A cybersecurity-aware academic community in Malaysia</p>
                 </div>
               </div>
               <div class="flex items-start space-x-4">
-                <div class="bg-purple-600 rounded-lg p-3 flex-shrink-0">
-                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="bg-accent-soft text-accent rounded p-3 flex-shrink-0">
+                  <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-white font-semibold mb-1">Approach</h3>
-                  <p class="text-gray-400 text-sm">Hands-on, practical training that creates lasting impact</p>
+                  <h3 class="text-ink font-semibold mb-1">Approach</h3>
+                  <p class="text-muted text-sm">Hands-on, practical training that creates lasting impact</p>
                 </div>
               </div>
               <div class="flex items-start space-x-4">
-                <div class="bg-indigo-600 rounded-lg p-3 flex-shrink-0">
-                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="bg-accent-soft text-accent rounded p-3 flex-shrink-0">
+                  <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                   </svg>
                 </div>
                 <div>
-                  <h3 class="text-white font-semibold mb-1">Community</h3>
-                  <p class="text-gray-400 text-sm">Building partnerships with educators and institutions</p>
+                  <h3 class="text-ink font-semibold mb-1">Community</h3>
+                  <p class="text-muted text-sm">Building partnerships with educators and institutions</p>
                 </div>
               </div>
             </div>
@@ -99,35 +97,31 @@ import "../styles/global.css";
   </section>
 
   <!-- Our Mission Section -->
-  <section class="bg-gradient-to-b from-black to-gray-950 py-24 px-6 border-t border-gray-800/50">
+  <section class="py-24 px-6 border-t border-line bg-paper">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-12">
-        <h2 class="text-4xl font-bold text-white mb-4">Our Mission: Strengthening Cybersecurity in Malaysia</h2>
-        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6"></div>
-        <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+        <h2 class="h-section mb-5">Our Mission: Strengthening Cybersecurity in Malaysia</h2>
+        <p class="text-xl text-body leading-relaxed max-w-3xl mx-auto">
           To empower Malaysian universities and SMEs with world-class cybersecurity training, expert security education, and comprehensive security awareness programs. We're building a more secure digital future for organizations across Kuala Lumpur, Selangor, and all of Malaysia.
         </p>
       </div>
       
       <div class="grid md:grid-cols-3 gap-8 mt-16">
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl shadow-xl border border-gray-800 hover:border-indigo-500/50 transition-all duration-300 hover:transform hover:-translate-y-2">
-          <div class="text-5xl mb-4 transform group-hover:scale-110 transition-transform">🎓</div>
-          <h3 class="font-bold text-xl text-indigo-400 mb-3">Education First</h3>
-          <p class="text-gray-400 leading-relaxed">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
+          <h3 class="font-bold text-xl text-accent mb-3">Education First</h3>
+          <p class="text-muted leading-relaxed">
             Making cybersecurity knowledge accessible and practical for all learners
           </p>
         </div>
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl shadow-xl border border-gray-800 hover:border-purple-500/50 transition-all duration-300 hover:transform hover:-translate-y-2">
-          <div class="text-5xl mb-4 transform group-hover:scale-110 transition-transform">🤝</div>
-          <h3 class="font-bold text-xl text-purple-400 mb-3">Community Focus</h3>
-          <p class="text-gray-400 leading-relaxed">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
+          <h3 class="font-bold text-xl text-accent mb-3">Community Focus</h3>
+          <p class="text-muted leading-relaxed">
             Building strong partnerships with academic institutions and educators
           </p>
         </div>
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl shadow-xl border border-gray-800 hover:border-indigo-500/50 transition-all duration-300 hover:transform hover:-translate-y-2">
-          <div class="text-5xl mb-4 transform group-hover:scale-110 transition-transform">💡</div>
-          <h3 class="font-bold text-xl text-indigo-400 mb-3">Practical Impact</h3>
-          <p class="text-gray-400 leading-relaxed">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
+          <h3 class="font-bold text-xl text-accent mb-3">Practical Impact</h3>
+          <p class="text-muted leading-relaxed">
             Delivering hands-on training that creates real-world security awareness
           </p>
         </div>
@@ -136,12 +130,11 @@ import "../styles/global.css";
   </section>
 
   <!-- Meet The Team Section -->
-  <section class="bg-gray-950 py-24 px-6 border-t border-gray-800/50">
+  <section class="bg-paper py-24 px-6 border-t border-line">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold text-white mb-4">Meet The Team</h2>
-        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6"></div>
-        <p class="text-gray-400 max-w-2xl mx-auto">
+        <h2 class="h-section mb-5">Meet The Team</h2>
+        <p class="text-muted max-w-2xl mx-auto">
           Passionate cybersecurity professionals dedicated to making digital safety accessible to everyone
         </p>
       </div>
@@ -149,81 +142,54 @@ import "../styles/global.css";
       <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
         <!-- Team Member 1 -->
         <div class="group relative">
-          <div class="bg-gradient-to-br from-gray-900 to-gray-950 rounded-2xl overflow-hidden border border-gray-800 hover:border-indigo-500/50 transition-all duration-300 hover:transform hover:-translate-y-2">
-            <!-- Avatar placeholder with gradient -->
-            <div class="relative h-64 bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center overflow-hidden">
-              <div class="absolute inset-0 bg-black/30"></div>
-              <svg class="w-32 h-32 text-white/90 relative z-10" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-              </svg>
+          <div class="rounded overflow-hidden border border-line hover:border-ink transition-all bg-paper">
+            <!-- Abstract portrait panel -->
+            <div class="relative h-48 overflow-hidden border-b border-line bg-ink">
+              <Topology seed="Zaki Zakaria" cols={12} rows={6} gap={40} routes={2} class="absolute inset-0 h-full w-full" />
+              <div class="absolute bottom-5 left-6 flex h-16 w-16 items-center justify-center rounded-full border border-ink-line bg-ink-2 font-mono text-lg font-medium tracking-wider text-white">ZZ</div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-1">Zaki Zakaria</h3>
-              <p class="text-indigo-400 text-sm font-semibold mb-3">Founder & Lead Instructor</p>
-              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              <h3 class="text-xl font-semibold text-ink mb-1">Zaki Zakaria</h3>
+              <p class="text-accent text-sm font-semibold mb-3">Founder & Lead Instructor</p>
+              <p class="text-muted text-sm leading-relaxed mb-4">
                 Cybersecurity engineer passionate about empowering digital safety through education and hands-on training.
               </p>
-              <div class="flex space-x-3">
-                <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                  </svg>
-                </a>
-              </div>
             </div>
           </div>
         </div>
 
         <!-- Team Member 2 -->
         <div class="group relative">
-          <div class="bg-gradient-to-br from-gray-900 to-gray-950 rounded-2xl overflow-hidden border border-gray-800 hover:border-indigo-500/50 transition-all duration-300 hover:transform hover:-translate-y-2">
-            <!-- Avatar placeholder with gradient -->
-            <div class="relative h-64 bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center overflow-hidden">
-              <div class="absolute inset-0 bg-black/30"></div>
-              <svg class="w-32 h-32 text-white/90 relative z-10" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-              </svg>
+          <div class="rounded overflow-hidden border border-line hover:border-ink transition-all bg-paper">
+            <!-- Abstract portrait panel -->
+            <div class="relative h-48 overflow-hidden border-b border-line bg-ink">
+              <Topology seed="Mohd Najib" cols={12} rows={6} gap={40} routes={2} class="absolute inset-0 h-full w-full" />
+              <div class="absolute bottom-5 left-6 flex h-16 w-16 items-center justify-center rounded-full border border-ink-line bg-ink-2 font-mono text-lg font-medium tracking-wider text-white">MN</div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-1">Mohd Najib</h3>
-              <p class="text-indigo-400 text-sm font-semibold mb-3">Trainer - Network & Cloud</p>
-              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              <h3 class="text-xl font-semibold text-ink mb-1">Mohd Najib</h3>
+              <p class="text-accent text-sm font-semibold mb-3">Trainer - Network & Cloud</p>
+              <p class="text-muted text-sm leading-relaxed mb-4">
                 Expert in network security and cloud infrastructure, bringing extensive hands-on experience in securing modern cloud environments.
               </p>
-              <div class="flex space-x-3">
-                <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                  </svg>
-                </a>
-              </div>
             </div>
           </div>
         </div>
 
         <!-- Team Member 3 -->
         <div class="group relative">
-          <div class="bg-gradient-to-br from-gray-900 to-gray-950 rounded-2xl overflow-hidden border border-gray-800 hover:border-indigo-500/50 transition-all duration-300 hover:transform hover:-translate-y-2">
-            <!-- Avatar placeholder with gradient -->
-            <div class="relative h-64 bg-gradient-to-br from-pink-600 to-rose-600 flex items-center justify-center overflow-hidden">
-              <div class="absolute inset-0 bg-black/30"></div>
-              <svg class="w-32 h-32 text-white/90 relative z-10" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-              </svg>
+          <div class="rounded overflow-hidden border border-line hover:border-ink transition-all bg-paper">
+            <!-- Abstract portrait panel -->
+            <div class="relative h-48 overflow-hidden border-b border-line bg-ink">
+              <Topology seed="Dalilah" cols={12} rows={6} gap={40} routes={2} class="absolute inset-0 h-full w-full" />
+              <div class="absolute bottom-5 left-6 flex h-16 w-16 items-center justify-center rounded-full border border-ink-line bg-ink-2 font-mono text-lg font-medium tracking-wider text-white">D</div>
             </div>
             <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-1">Dalilah</h3>
-              <p class="text-indigo-400 text-sm font-semibold mb-3">Business Developer</p>
-              <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              <h3 class="text-xl font-semibold text-ink mb-1">Dalilah</h3>
+              <p class="text-accent text-sm font-semibold mb-3">Business Developer</p>
+              <p class="text-muted text-sm leading-relaxed mb-4">
                 Driving business growth and strategic partnerships, connecting organizations with tailored cybersecurity solutions.
               </p>
-              <div class="flex space-x-3">
-                <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                  </svg>
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -232,24 +198,23 @@ import "../styles/global.css";
   </section>
 
   <!-- Our Values Section -->
-  <section class="bg-black py-24 px-6 border-t border-gray-800/50">
+  <section class="bg-paper py-24 px-6 border-t border-line">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-12">
-        <h2 class="text-4xl font-bold text-white mb-4">Our Values</h2>
-        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto"></div>
+        <h2 class="h-section mb-5">Our Values</h2>
       </div>
       
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl border border-gray-800 hover:border-indigo-500/50 transition-all duration-300">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
           <div class="flex items-start space-x-4">
-            <div class="bg-indigo-600/20 rounded-lg p-3 flex-shrink-0 group-hover:bg-indigo-600/30 transition-colors">
-              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-accent-soft rounded p-3 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-xl text-indigo-400 mb-2">Integrity</h3>
-              <p class="text-gray-300 leading-relaxed">
+              <h3 class="font-bold text-xl text-accent mb-2">Integrity</h3>
+              <p class="text-body leading-relaxed">
                 We operate with transparency and honesty in all our engagements, building trust 
                 through ethical practices and reliable service.
               </p>
@@ -257,16 +222,16 @@ import "../styles/global.css";
           </div>
         </div>
 
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl border border-gray-800 hover:border-purple-500/50 transition-all duration-300">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
           <div class="flex items-start space-x-4">
-            <div class="bg-purple-600/20 rounded-lg p-3 flex-shrink-0 group-hover:bg-purple-600/30 transition-colors">
-              <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-accent-soft rounded p-3 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-xl text-purple-400 mb-2">Excellence</h3>
-              <p class="text-gray-300 leading-relaxed">
+              <h3 class="font-bold text-xl text-accent mb-2">Excellence</h3>
+              <p class="text-body leading-relaxed">
                 We are committed to delivering high-quality training and services that meet 
                 international standards and best practices.
               </p>
@@ -274,16 +239,16 @@ import "../styles/global.css";
           </div>
         </div>
 
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl border border-gray-800 hover:border-indigo-500/50 transition-all duration-300">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
           <div class="flex items-start space-x-4">
-            <div class="bg-indigo-600/20 rounded-lg p-3 flex-shrink-0 group-hover:bg-indigo-600/30 transition-colors">
-              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-accent-soft rounded p-3 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-xl text-indigo-400 mb-2">Innovation</h3>
-              <p class="text-gray-300 leading-relaxed">
+              <h3 class="font-bold text-xl text-accent mb-2">Innovation</h3>
+              <p class="text-body leading-relaxed">
                 We stay ahead of emerging threats and technologies, continuously updating our 
                 curriculum to reflect the latest cybersecurity landscape.
               </p>
@@ -291,16 +256,16 @@ import "../styles/global.css";
           </div>
         </div>
 
-        <div class="group bg-gradient-to-br from-gray-900 to-gray-950 p-8 rounded-2xl border border-gray-800 hover:border-purple-500/50 transition-all duration-300">
+        <div class="group p-8 rounded border border-line hover:border-ink transition-all bg-paper">
           <div class="flex items-start space-x-4">
-            <div class="bg-purple-600/20 rounded-lg p-3 flex-shrink-0 group-hover:bg-purple-600/30 transition-colors">
-              <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-accent-soft rounded p-3 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
               </svg>
             </div>
             <div>
-              <h3 class="font-bold text-xl text-purple-400 mb-2">Collaboration</h3>
-              <p class="text-gray-300 leading-relaxed">
+              <h3 class="font-bold text-xl text-accent mb-2">Collaboration</h3>
+              <p class="text-body leading-relaxed">
                 We work closely with educators and institutions to create customized solutions 
                 that meet specific learning objectives and goals.
               </p>
@@ -312,12 +277,11 @@ import "../styles/global.css";
   </section>
 
   <!-- Why Choose Us Section -->
-  <section class="bg-gradient-to-b from-gray-950 to-black py-24 px-6 border-t border-gray-800/50">
+  <section class="py-24 px-6 border-t border-line bg-paper">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold text-white mb-4">Why Choose CyberBros?</h2>
-        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6"></div>
-        <p class="text-gray-400 max-w-2xl mx-auto">
+        <h2 class="h-section mb-5">Why Choose CyberBros?</h2>
+        <p class="text-muted max-w-2xl mx-auto">
           We bring together industry expertise, academic focus, and a passion for education
         </p>
       </div>
@@ -325,76 +289,76 @@ import "../styles/global.css";
       <div class="grid md:grid-cols-2 gap-8">
         <div class="space-y-6">
           <div class="flex items-start group">
-            <div class="bg-indigo-600/20 rounded-lg p-2 mr-4 flex-shrink-0 group-hover:bg-indigo-600/30 transition-colors">
-              <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
+            <div class="bg-accent-soft rounded p-2 mr-4 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
             </div>
             <div>
-              <h4 class="font-semibold text-lg text-white mb-2">Industry Experience</h4>
-              <p class="text-gray-400 leading-relaxed">Real-world expertise from active cybersecurity professionals</p>
+              <h4 class="font-semibold text-lg text-ink mb-2">Industry Experience</h4>
+              <p class="text-muted leading-relaxed">Real-world expertise from active cybersecurity professionals</p>
             </div>
           </div>
           
           <div class="flex items-start group">
-            <div class="bg-purple-600/20 rounded-lg p-2 mr-4 flex-shrink-0 group-hover:bg-purple-600/30 transition-colors">
-              <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+            <div class="bg-accent-soft rounded p-2 mr-4 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
             </div>
             <div>
-              <h4 class="font-semibold text-lg text-white mb-2">Academic Focus</h4>
-              <p class="text-gray-400 leading-relaxed">Specialized in educational institution needs and environments</p>
+              <h4 class="font-semibold text-lg text-ink mb-2">Academic Focus</h4>
+              <p class="text-muted leading-relaxed">Specialized in educational institution needs and environments</p>
             </div>
           </div>
           
           <div class="flex items-start group">
-            <div class="bg-indigo-600/20 rounded-lg p-2 mr-4 flex-shrink-0 group-hover:bg-indigo-600/30 transition-colors">
-              <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
+            <div class="bg-accent-soft rounded p-2 mr-4 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
             </div>
             <div>
-              <h4 class="font-semibold text-lg text-white mb-2">Hands-On Approach</h4>
-              <p class="text-gray-400 leading-relaxed">Practical, interactive training that goes beyond theory</p>
+              <h4 class="font-semibold text-lg text-ink mb-2">Hands-On Approach</h4>
+              <p class="text-muted leading-relaxed">Practical, interactive training that goes beyond theory</p>
             </div>
           </div>
         </div>
         
         <div class="space-y-6">
           <div class="flex items-start group">
-            <div class="bg-purple-600/20 rounded-lg p-2 mr-4 flex-shrink-0 group-hover:bg-purple-600/30 transition-colors">
-              <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+            <div class="bg-accent-soft rounded p-2 mr-4 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
             </div>
             <div>
-              <h4 class="font-semibold text-lg text-white mb-2">Customized Solutions</h4>
-              <p class="text-gray-400 leading-relaxed">Tailored programs that fit your institution's specific needs</p>
+              <h4 class="font-semibold text-lg text-ink mb-2">Customized Solutions</h4>
+              <p class="text-muted leading-relaxed">Tailored programs that fit your institution's specific needs</p>
             </div>
           </div>
           
           <div class="flex items-start group">
-            <div class="bg-indigo-600/20 rounded-lg p-2 mr-4 flex-shrink-0 group-hover:bg-indigo-600/30 transition-colors">
-              <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
+            <div class="bg-accent-soft rounded p-2 mr-4 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
             </div>
             <div>
-              <h4 class="font-semibold text-lg text-white mb-2">Local Expertise</h4>
-              <p class="text-gray-400 leading-relaxed">Understanding of Malaysian academic landscape and requirements</p>
+              <h4 class="font-semibold text-lg text-ink mb-2">Local Expertise</h4>
+              <p class="text-muted leading-relaxed">Understanding of Malaysian academic landscape and requirements</p>
             </div>
           </div>
           
           <div class="flex items-start group">
-            <div class="bg-purple-600/20 rounded-lg p-2 mr-4 flex-shrink-0 group-hover:bg-purple-600/30 transition-colors">
-              <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+            <div class="bg-accent-soft rounded p-2 mr-4 flex-shrink-0 group-hover:bg-accent-soft transition-colors">
+              <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
               </svg>
             </div>
             <div>
-              <h4 class="font-semibold text-lg text-white mb-2">Ongoing Support</h4>
-              <p class="text-gray-400 leading-relaxed">Continuous partnership beyond one-time training sessions</p>
+              <h4 class="font-semibold text-lg text-ink mb-2">Ongoing Support</h4>
+              <p class="text-muted leading-relaxed">Continuous partnership beyond one-time training sessions</p>
             </div>
           </div>
         </div>
@@ -403,28 +367,25 @@ import "../styles/global.css";
   </section>
 
   <!-- Call to Action Section -->
-  <section class="relative bg-black py-24 px-6 border-t border-gray-800/50 overflow-hidden">
-    <!-- Decorative gradient -->
-    <div class="absolute inset-0 opacity-30">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-600 rounded-full filter blur-3xl"></div>
-    </div>
+  <section class="relative bg-paper py-24 px-6 border-t border-line overflow-hidden">
     
     <div class="max-w-4xl mx-auto text-center relative z-10">
-      <div class="bg-gradient-to-br from-gray-900/80 to-gray-950/80 backdrop-blur-sm border border-gray-800 rounded-3xl p-12 shadow-2xl">
-        <h2 class="text-4xl font-bold text-white mb-6">Ready to Partner With Us?</h2>
-        <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Let's work together to build a safer digital future for your institution
+      <div class="border border-line rounded p-12 bg-paper">
+        <h2 class="h-section mb-6">Ready to Partner With Us?</h2>
+        <p class="lead mb-10 max-w-2xl mx-auto">
+          Start with a complimentary seminar, talk or workshop for your team, subject to trainer
+          availability. Further sessions are quoted to your requirements.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a 
-            href="/#contact" 
-            class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold px-10 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-indigo-500/50"
+            href="/?interest=free#contact" data-track="Get in touch" data-track-location="about" 
+            class="btn btn-primary"
           >
             Get in Touch
           </a>
           <a 
             href="/" 
-            class="inline-block bg-gray-800 hover:bg-gray-700 text-white font-semibold px-10 py-4 rounded-xl transition-all duration-300 border border-gray-700"
+            class="btn btn-secondary"
           >
             Back to Home
           </a>

@@ -1,0 +1,90 @@
+---
+/** Line pictograms for the expertise areas. 40×40 grid, 1.5px strokes. */
+interface Props {
+  name: "chip" | "desktop" | "mobile" | "ai" | "api" | "code" | "cloud" | "talk" | "workshop" | "advisory" | "university" | "organisation" | "individual";
+  class?: string;
+}
+const { name, class: className = "h-10 w-10" } = Astro.props;
+---
+
+<svg viewBox="0 0 40 40" class={className} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "chip" && (
+    <>
+      <rect x="11" y="11" width="18" height="18" rx="1" />
+      <rect x="16" y="16" width="8" height="8" />
+      <path d="M15 11V6M20 11V6M25 11V6M15 34v-5M20 34v-5M25 34v-5M11 15H6M11 20H6M11 25H6M34 15h-5M34 20h-5M34 25h-5" />
+    </>
+  )}
+  {name === "desktop" && (
+    <>
+      <rect x="5" y="7" width="30" height="21" rx="1" />
+      <path d="M5 12h30M9 9.5h.01M12 9.5h.01M15 20l3 3-3 3M21 26h5M15 33h10M20 28v5" />
+    </>
+  )}
+  {name === "mobile" && (
+    <>
+      <rect x="12" y="4" width="16" height="32" rx="2.5" />
+      <path d="M18 8h4M17 21l2.2 2.2L24 18.5M19 32h2" />
+    </>
+  )}
+  {name === "ai" && (
+    <>
+      <circle cx="8" cy="12" r="2" /><circle cx="8" cy="28" r="2" />
+      <circle cx="20" cy="8" r="2" /><circle cx="20" cy="20" r="2" /><circle cx="20" cy="32" r="2" />
+      <circle cx="32" cy="14" r="2" /><circle cx="32" cy="26" r="2" />
+      <path d="M10 12l8-4M10 12l8 8M10 28l8-8M10 28l8 4M22 8l8 6M22 20l8-6M22 20l8 6M22 32l8-6" />
+    </>
+  )}
+  {name === "api" && (
+    <>
+      <path d="M13 8c-3 0-4 1.5-4 4v4c0 2-1 3-3 4 2 1 3 2 3 4v4c0 2.5 1 4 4 4M27 8c3 0 4 1.5 4 4v4c0 2 1 3 3 4-2 1-3 2-3 4v4c0 2.5-1 4-4 4" />
+      <circle cx="15" cy="20" r="1.2" /><circle cx="20" cy="20" r="1.2" /><circle cx="25" cy="20" r="1.2" />
+    </>
+  )}
+  {name === "code" && (
+    <>
+      <rect x="5" y="6" width="30" height="28" rx="1" />
+      <path d="M10 13h8M10 18h13M14 23h11M14 28h7M27 13h3" />
+      <path d="M31 24.5l-3.5 4-2-2" />
+    </>
+  )}
+  {name === "cloud" && (
+    <>
+      <path d="M12 27h17a6 6 0 0 0 .7-11.96A8.5 8.5 0 0 0 13.3 13.5 6.75 6.75 0 0 0 12 27Z" />
+      <path d="M15 32h10M20 27v5" />
+    </>
+  )}
+  {name === "talk" && (
+    <>
+      <rect x="6" y="6" width="28" height="18" rx="1" />
+      <path d="M11 12h12M11 17h18M20 24v4M14 34l6-6 6 6" />
+    </>
+  )}
+  {name === "workshop" && (
+    <>
+      <rect x="4" y="8" width="20" height="14" rx="1" /><rect x="16" y="18" width="20" height="14" rx="1" fill="var(--color-paper)" />
+      <path d="M20 24l3 2-3 2M26 28h5M8 13h8M8 17h5" />
+    </>
+  )}
+  {name === "advisory" && (
+    <>
+      <circle cx="20" cy="20" r="14" /><circle cx="20" cy="20" r="8" /><circle cx="20" cy="20" r="2" />
+      <path d="M20 2v6M20 32v6M2 20h6M32 20h6" />
+    </>
+  )}
+  {name === "university" && (
+    <>
+      <path d="M4 15 20 7l16 8-16 8Z" /><path d="M10 18v8c3 3 17 3 20 0v-8M34 16v10" />
+    </>
+  )}
+  {name === "organisation" && (
+    <>
+      <rect x="7" y="6" width="16" height="28" /><path d="M23 14h10v20H23M4 34h32M11 11h2M17 11h2M11 16h2M17 16h2M11 21h2M17 21h2M27 19h2M27 24h2M14 34v-6h2v6" />
+    </>
+  )}
+  {name === "individual" && (
+    <>
+      <circle cx="20" cy="13" r="6" /><path d="M8 34c0-7 5.5-11 12-11s12 4 12 11" />
+    </>
+  )}
+</svg>

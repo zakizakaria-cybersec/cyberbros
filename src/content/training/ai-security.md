@@ -22,7 +22,7 @@ objectives:
 
 modules:
   - title: "Module 1: Setting Up Self-Hosted LLMs for Cybersecurity"
-    description: "Deploy your own private AI infrastructure for offensive and defensive security operations. Master local LLM deployment with Ollama, LM Studio, and TextGen WebUI. Build the foundation for privacy-focused AI security testing."
+    description: "Deploy your own private AI infrastructure for offensive and defensive security operations. Learn local LLM deployment with Ollama, LM Studio, and TextGen WebUI. Build the foundation for privacy-focused AI security testing."
     topics:
       - "Local vs Cloud LLMs - Privacy Trade-offs"
       - "Installing LLaMA, Mistral, Mixtral Models"
@@ -31,7 +31,7 @@ modules:
       - "Lab: Deploy Your First Security LLM"
   
   - title: "Module 2: AI for Threat Hunting & Defensive Security"
-    description: "Weaponize AI for blue team operations. Automate threat hunting with intelligent log analysis, anomaly detection, and behavioral profiling. Build AI-powered security operations and automated response systems."
+    description: "Apply AI to blue team operations. Automate threat hunting with intelligent log analysis, anomaly detection, and behavioral profiling. Build AI-powered security operations and automated response systems."
     topics:
       - "AI-Powered Log Analysis & Correlation"
       - "Anomaly Detection & Behavior Profiling"
@@ -41,7 +41,7 @@ modules:
       - "Lab: Automated Response Bot"
   
   - title: "Module 3: Offensive AI - Recon, Exploitation & LLM Fuzzing"
-    description: "Unleash AI for red team operations. Automate reconnaissance, generate custom exploits, and perform advanced LLM fuzzing. Master prompt engineering for payload creation, vulnerability discovery, and secure code analysis."
+    description: "Use AI in red team operations. Automate reconnaissance, generate custom exploits, and perform advanced LLM fuzzing. Apply prompt engineering for payload creation, vulnerability discovery, and secure code analysis."
     topics:
       - "AI-Powered Reconnaissance & OSINT"
       - "Exploit Generation (XSS, SQLi, RCE)"
@@ -53,7 +53,7 @@ modules:
       - "Lab: Reverse Engineer Binaries with LLM"
   
   - title: "Module 4: AI Red Teaming & Hacking AI Applications"
-    description: "Master the dark arts of AI exploitation. Execute prompt injection attacks, jailbreak LLMs, and hack AI-powered systems. Learn to exploit chatbots, code assistants, and AI APIs through adversarial techniques and safety bypass methods."
+    description: "Understand how AI systems are attacked. Execute prompt injection attacks, jailbreak LLMs, and hack AI-powered systems. Learn to exploit chatbots, code assistants, and AI APIs through adversarial techniques and safety bypass methods."
     topics:
       - "Prompt Injection Attacks (Direct & Indirect)"
       - "Jailbreaking LLM Safety Mechanisms"
@@ -64,14 +64,14 @@ modules:
       - "Lab: Extract Sensitive AI Data"
 
 audience:
-  - "Penetration Testers & Red Teamers - Offensive security professionals adding AI exploitation and LLM fuzzing to their arsenal"
+  - "Penetration Testers & Red Teamers - Offensive security professionals adding AI exploitation and LLM fuzzing to their skill set"
   - "Security Researchers - Vulnerability researchers exploring cutting-edge AI attack vectors and reverse engineering techniques"
   - "Threat Hunters & SOC Analysts - Blue team operators leveraging AI for advanced threat detection and automated response"
   - "AI/ML Engineers - Developers building secure AI systems who need hands-on offensive security perspective"
   - "Security Architects - Professionals designing resilient AI infrastructure with real-world attack knowledge"
   - "Bug Bounty Hunters - Ethical hackers targeting AI-powered applications and expanding into high-value AI vulnerabilities"
   - "Reverse Engineers - Malware analysts and RE specialists adding AI model analysis to their skillset"
-  - "University Students - Computer science students gaining elite offensive and defensive AI security skills"
+  - "University Students - Computer science students building practical offensive and defensive AI security skills"
 
 deliveryOptions:
   - "On-site training at your location"

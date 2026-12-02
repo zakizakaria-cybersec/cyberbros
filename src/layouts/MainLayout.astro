@@ -1,19 +1,28 @@
 ---
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/global.css";
 import CookieConsent from "../components/CookieConsent.astro";
+import MobileCta from "../components/MobileCta.astro";
 
 interface Props {
   title?: string;
   description?: string;
   keywords?: string;
   canonicalURL?: string;
+  /** "dark" is used by the interactive apps, which were built for a dark surface. */
+  theme?: "light" | "dark";
 }
 
 const {
   title = "Cybersecurity Services Malaysia | Training for Universities & SMEs | CyberBros",
   description = "Leading cybersecurity training provider in Malaysia specializing in universities and SMEs. Expert security awareness programs, ethical hacking courses, secure coding training, and cybersecurity education across Kuala Lumpur, Selangor, and Malaysia.",
   keywords = "cybersecurity services Malaysia, cybersecurity training Malaysia, security training universities Malaysia, SME cybersecurity Malaysia, ethical hacking Malaysia, security awareness training, cybersecurity education Malaysia, IT security training KL, infosec training Malaysia, secure coding Malaysia",
-  canonicalURL = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href
+  canonicalURL = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href,
+  theme = "light"
 } = Astro.props;
 ---
 
@@ -49,8 +58,9 @@ const {
     <link rel="manifest" href="/site.webmanifest" />
     
     <!-- Theme and PWA -->
-    <meta name="theme-color" content="#4f46e5" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0c1420" />
+    <meta name="color-scheme" content={theme} />
+
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
@@ -131,140 +141,61 @@ const {
         }
       }
     </script>
+    <slot name="head" />
   </head>
-  <body class="bg-black text-gray-100 font-sans leading-relaxed">
+  <body class={theme === "dark" ? "theme-dark" : undefined}>
     <slot />
-    
+
+    <MobileCta />
+
     <!-- Cookie Consent Banner -->
     <CookieConsent />
 
-    <!-- Global Scripts -->
+    <!-- First-party, cookieless event tracking (see src/pages/api/track.ts) -->
     <script>
-      // Smooth scroll
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          const href = this.getAttribute('href');
-          if (href !== '#') {
-            e.preventDefault();
-            const target = document.querySelector(href);
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
-        });
-      });
-
-      // Intersection Observer for fade-in animations
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-          }
-        });
-      }, observerOptions);
-
-      // Apply animations to sections
-      document.querySelectorAll('section').forEach((section, index) => {
-        if (index > 0) { // Skip first section (hero)
-          section.style.opacity = '0';
-          section.style.transform = 'translateY(20px)';
-          section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-          observer.observe(section);
+      type Props = Record<string, string | undefined>;
+      const send = (event: string, props: Props = {}) => {
+        try {
+          fetch("/api/track", {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ event, page: location.pathname, ...props }),
+          }).catch(() => {});
+        } catch {
+          /* tracking must never break the page */
         }
-      });
-
-      // Animate stats counter
-      const animateCounter = (element, target) => {
-        let current = 0;
-        const increment = target / 50;
-        const timer = setInterval(() => {
-          current += increment;
-          if (current >= target) {
-            element.textContent = target + (element.dataset.suffix || '');
-            clearInterval(timer);
-          } else {
-            element.textContent = Math.floor(current) + (element.dataset.suffix || '');
-          }
-        }, 30);
       };
+      (window as any).cbTrack = send;
 
-      const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-            const value = entry.target.textContent.replace(/[^0-9]/g, '');
-            if (value) { // Only animate if there's a numeric value
-              entry.target.dataset.suffix = entry.target.textContent.replace(/[0-9]/g, '');
-              animateCounter(entry.target, parseInt(value));
-              entry.target.classList.add('animated');
-            }
-          }
-        });
-      }, { threshold: 0.5 });
-
-      // Only target statistics numbers, not all bold text
-      document.querySelectorAll('section .text-4xl.font-bold.text-indigo-400').forEach(stat => {
-        statsObserver.observe(stat);
+      // <a data-track="Book a free session" data-track-location="hero"> ...
+      document.addEventListener("click", (e) => {
+        const el = (e.target as HTMLElement | null)?.closest<HTMLElement>("a, button");
+        if (!el) return;
+        const href = el.getAttribute("href") || "";
+        if (href.includes("wa.me/")) {
+          send("whatsapp_click", { location: el.dataset.trackLocation || "unknown" });
+        } else if (el.dataset.track) {
+          send("cta_click", {
+            label: el.dataset.track,
+            location: el.dataset.trackLocation,
+            interest: el.dataset.interest,
+            topic: el.dataset.topic,
+          });
+        }
       });
     </script>
 
     <style is:global>
-      /* Smooth scrolling */
-      html {
-        scroll-behavior: smooth;
+      body.theme-dark {
+        background: var(--color-ink);
+        color: #d7dce3;
       }
-
-      /* Custom scrollbar */
-      ::-webkit-scrollbar {
-        width: 10px;
-      }
-
-      ::-webkit-scrollbar-track {
-        background: #000;
-      }
-
-      ::-webkit-scrollbar-thumb {
-        background: #4f46e5;
-        border-radius: 5px;
-      }
-
-      ::-webkit-scrollbar-thumb:hover {
-        background: #6366f1;
-      }
-
-      /* Details/Summary styling */
-      details summary::-webkit-details-marker {
-        display: none;
-      }
-
-      details[open] summary {
-        border-bottom: 1px solid rgb(31, 41, 55);
-      }
-
-      /* Hover effects for cards */
-      .group:hover {
-        transform: translateY(-2px);
-      }
-
-      /* Background grid pattern */
-      body::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: 
-          linear-gradient(rgba(79, 70, 229, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(79, 70, 229, 0.03) 1px, transparent 1px);
-        background-size: 50px 50px;
-        pointer-events: none;
-        z-index: -1;
+      body.theme-dark h1,
+      body.theme-dark h2,
+      body.theme-dark h3,
+      body.theme-dark h4 {
+        color: #fff;
       }
     </style>
   </body>

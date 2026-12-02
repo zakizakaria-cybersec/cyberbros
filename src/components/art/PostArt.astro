@@ -1,0 +1,47 @@
+---
+/**
+ * Abstract "data" artwork for an article, seeded by its slug:
+ * a bitmap of cells (like a hex dump / memory map) with one traced signal.
+ */
+import { rng } from "../../lib/art";
+
+interface Props {
+  seed: string;
+  class?: string;
+}
+const { seed, class: className = "" } = Astro.props;
+const r = rng(seed);
+
+const cols = 30, rows = 14, s = 12, g = 3;
+const W = cols * (s + g) + g, H = rows * (s + g) + g;
+const shades = ["#e2e5ea", "#d3dbe7", "#b8c8df", "#7f9cc6"];
+const cells: { x: number; y: number; fill: string }[] = [];
+
+// Density varies by column band so each piece has its own rhythm
+const bandA = Math.floor(r() * cols), bandB = Math.floor(r() * cols);
+for (let y = 0; y < rows; y++)
+  for (let x = 0; x < cols; x++) {
+    const near = Math.min(Math.abs(x - bandA), Math.abs(x - bandB));
+    const p = 0.22 + Math.max(0, 0.5 - near * 0.06);
+    if (r() < p) {
+      const v = r();
+      const fill = v > 0.97 ? "#1f4e8c" : shades[Math.min(3, Math.floor(v * v * 4 + (near < 3 ? 1 : 0)))];
+      cells.push({ x: g + x * (s + g), y: g + y * (s + g), fill });
+    }
+  }
+
+// A signal line across the bitmap
+let y = H * (0.3 + r() * 0.4);
+const pts: string[] = [];
+for (let x = 0; x <= W; x += s + g) {
+  if (r() < 0.25) y = Math.min(H - 10, Math.max(10, y + (r() < 0.5 ? -1 : 1) * (s + g) * (1 + Math.floor(r() * 2))));
+  pts.push(`${x},${y}`);
+}
+---
+
+<div class={`overflow-hidden bg-canvas ${className}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} class="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    {cells.map((c) => <rect x={c.x} y={c.y} width={s} height={s} fill={c.fill} />)}
+    <polyline points={pts.join(" ")} fill="none" stroke="#0c1420" stroke-width="1.5" stroke-linejoin="miter" />
+  </svg>
+</div>

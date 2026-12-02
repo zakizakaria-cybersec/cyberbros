@@ -1,0 +1,58 @@
+---
+import Topology from "./art/Topology.astro";
+
+// Replaces the old public pricing table. Pricing is now quote-based;
+// the first session (seminar, talk or workshop) is complimentary.
+const formats = [
+  { name: "Seminar", body: "A focused briefing for a larger audience." },
+  { name: "Talk", body: "Experience sharing from active practitioners." },
+  { name: "Workshop", body: "A hands-on introductory lab session." },
+];
+---
+
+<section id="first-session" class="section scroll-mt-16 border-y border-line">
+  <div class="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-6">
+      <p class="eyebrow">Getting started</p>
+      <h2 class="h-section mt-5">Your first session is complimentary.</h2>
+      <p class="lead mt-5">
+        We would rather show you the quality of our training than describe it. Your first
+        seminar, talk or workshop is delivered at no cost, so your team can experience it
+        before making any commitment.
+      </p>
+      <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+        The format and date depend on trainer availability and the nature of your request.
+        Subsequent sessions are quoted individually, based on audience, duration, depth and delivery.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="#contact" data-interest="free" data-track="Request free session" data-track-location="first_session" class="btn btn-primary">Request your complimentary session</a>
+        <a href="#contact" data-interest="quote" data-track="Ask for a quote" data-track-location="first_session" class="btn btn-secondary">Ask for a quote</a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="card overflow-hidden">
+        <div class="relative h-36 bg-ink" aria-hidden="true">
+          <Topology seed="first-session" cols={22} rows={6} gap={36} routes={2} class="absolute inset-0 h-full w-full" />
+          <div class="absolute bottom-4 left-6 rounded-sm border border-ink-line bg-ink/90 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-white">Session 01 · Complimentary</div>
+        </div>
+        <div class="flex flex-col gap-1 border-b border-line px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">Choose a format</p>
+          <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">Seminar, talk or workshop</p>
+        </div>
+        <ul>
+          {formats.map((f, i) => (
+            <li class={`flex flex-col gap-1 px-6 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 ${i > 0 ? "border-t border-line" : ""}`}>
+              <span class="font-medium text-ink">{f.name}</span>
+              <span class="text-[0.9375rem] sm:text-right">{f.body}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="border-t border-line bg-canvas px-6 py-5 text-sm leading-relaxed">
+          <span class="font-medium text-ink">After the first session:</span> we propose a programme
+          and a quotation tailored to your goals. No fixed packages, no obligation.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,193 +1,99 @@
 ---
+const groups = [
+  {
+    title: "Getting started & fees",
+    items: [
+      {
+        q: "Is the first session really complimentary?",
+        a: "Yes. Your first seminar, talk or workshop is delivered at no cost, so you can judge the quality of our training before committing. The format and date depend on trainer availability and the nature of your request.",
+      },
+      {
+        q: "How quickly will you reply?",
+        a: "We reply to every enquiry within one working day, with trainer availability for a complimentary first session or the next steps towards a quotation.",
+      },
+      {
+        q: "How is pricing decided after the first session?",
+        a: "Every engagement is quoted individually. The quote reflects your audience and group size, the duration and depth of the programme, how much customisation is needed, and whether delivery is on-site or online. Get in touch and we will prepare a tailored proposal.",
+      },
+      {
+        q: "Do you offer arrangements for students or universities?",
+        a: "Yes. Universities and individual learners are a core audience for us, and we take budgets into account when we put a proposal together. Tell us about your situation when you enquire.",
+      },
+    ],
+  },
+  {
+    title: "For students & individuals",
+    items: [
+      {
+        q: "I'm a beginner. Can I still learn thick client or embedded security?",
+        a: "Yes. We start from fundamentals and build up gradually. Some basic IT knowledge helps, but motivation and practice matter more.",
+      },
+      {
+        q: "Will this training help my cybersecurity career?",
+        a: "Specialist skills such as thick client, embedded or mobile application testing are less common in the market and can set you apart. We also offer guidance on building a portfolio of hands-on project work.",
+      },
+      {
+        q: "Can I learn on evenings or weekends?",
+        a: "Yes. Evening and weekend sessions are available to accommodate students and working professionals.",
+      },
+      {
+        q: "Do I get a certificate upon completion?",
+        a: "Participants who complete a training programme receive a certificate of completion, along with hands-on work they can reference in interviews.",
+      },
+    ],
+  },
+  {
+    title: "For organisations & teams",
+    items: [
+      {
+        q: "Can you train our team on our own legacy thick client applications?",
+        a: "Yes, this is one of our specialities. We tailor training to your stack, whether VB.NET, WinForms, WPF, Delphi or other legacy systems, and work with your actual applications where possible.",
+      },
+      {
+        q: "How long does it take to build in-house testing capability?",
+        a: "It depends on your team's existing skills and the complexity of your applications. We will recommend a realistic timeline during scoping, typically after the first session.",
+      },
+      {
+        q: "Do you provide post-training support?",
+        a: "Organisational programmes can include follow-up support by email or chat as your team applies what they have learned. Ongoing consultation is also available.",
+      },
+      {
+        q: "Can training be delivered remotely, or does it need to be on-site?",
+        a: "Both. On-site training works best for hands-on work with your own systems; remote delivery suits distributed teams. Both formats are interactive.",
+      },
+    ],
+  },
+];
 ---
 
-<section id="faq" class="py-20 px-6 bg-gray-950 border-t border-gray-800">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
-      <p class="text-gray-400">Common questions from students and organizations</p>
+<section id="faq" class="section scroll-mt-16">
+  <div class="container-x grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow">FAQ</p>
+      <h1 class="h-section mt-5">Frequently asked questions</h1>
+      <p class="lead mt-5">Common questions from students, universities and organisations.</p>
+      <p class="mt-8 text-[0.9375rem]">
+        Can't find what you need? <a href="/?interest=other#contact" class="link-arrow">Contact us</a>
+      </p>
     </div>
 
-    <!-- Student FAQs -->
-    <div class="mb-12">
-      <div class="flex items-center mb-6">
-        <div class="w-10 h-10 bg-blue-600/30 rounded-lg flex items-center justify-center mr-3">
-          <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-          </svg>
+    <div class="space-y-14 lg:col-span-8">
+      {groups.map((g) => (
+        <div>
+          <h2 class="font-mono text-xs font-medium uppercase tracking-[0.08em] !text-muted">{g.title}</h2>
+          <div class="mt-4 border-t border-line">
+            {g.items.map((item) => (
+              <details class="group border-b border-line">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5">
+                  <h3 class="text-[1.0625rem] font-medium">{item.q}</h3>
+                  <span class="mt-1 text-xl leading-none text-muted transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="-mt-1 pb-6 pr-10 text-[0.9375rem] leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
-        <h3 class="text-xl font-bold text-blue-400">For Students & Individuals</h3>
-      </div>
-
-      <div class="space-y-4">
-        <div class="bg-gray-900 rounded-xl border border-blue-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">I'm a beginner. Can I still learn thick client or embedded security?</h4>
-              <svg class="w-5 h-5 text-blue-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Absolutely! We start with fundamentals and build up gradually. While some basic IT knowledge helps, we've successfully trained complete beginners in these niche areas. The key is motivation and practice.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-blue-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Do you offer student discounts or payment plans?</h4>
-              <svg class="w-5 h-5 text-blue-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Yes! We offer student-friendly pricing (RM 500-1,500 per course) and flexible payment plans. We believe financial barriers shouldn't prevent motivated learners from gaining valuable skills.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-blue-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Will this training help me get a cybersecurity job?</h4>
-              <svg class="w-5 h-5 text-blue-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Absolutely! Learning niche skills like thick client security, embedded systems, or mobile app testing sets you apart from other candidates. Many employers specifically seek these rare skills. We also provide career guidance and portfolio project support.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-blue-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Can I learn on evenings or weekends?</h4>
-              <svg class="w-5 h-5 text-blue-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Yes! We offer flexible scheduling including evening and weekend sessions to accommodate students and working professionals. Self-paced components let you learn at your own speed.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-blue-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Do I get a certificate upon completion?</h4>
-              <svg class="w-5 h-5 text-blue-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Yes! All students who complete the training receive a certificate of completion. More importantly, you'll have hands-on project work to showcase in your portfolio and interviews.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </div>
-
-    <!-- Organization FAQs -->
-    <div>
-      <div class="flex items-center mb-6">
-        <div class="w-10 h-10 bg-green-600/30 rounded-lg flex items-center justify-center mr-3">
-          <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-          </svg>
-        </div>
-        <h3 class="text-xl font-bold text-green-400">For Organizations & Teams</h3>
-      </div>
-
-      <div class="space-y-4">
-        <div class="bg-gray-900 rounded-xl border border-green-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">How long does it take to train our team to find bugs before pentests?</h4>
-              <svg class="w-5 h-5 text-green-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Typically 2-4 weeks depending on your team's existing skills and the complexity of your applications. After training, teams usually catch 60-70% of vulnerabilities in-house within the first 3 months.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-green-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Can you train our team on our specific legacy thick client apps?</h4>
-              <svg class="w-5 h-5 text-green-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Absolutely! That's our specialty. We customize training to your exact tech stack—whether it's VB.NET, WinForms, WPF, Delphi, or other legacy systems. We work with your actual applications when possible for maximum relevance.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-green-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">What's the ROI compared to traditional pentesting?</h4>
-              <svg class="w-5 h-5 text-green-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Training costs RM 5K-15K one-time vs. RM 50K-80K per pentest. Organizations typically save 60-80% annually by catching bugs in-house. Plus, you build permanent internal capability instead of dependency on external consultants.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-green-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Do you provide post-training support?</h4>
-              <svg class="w-5 h-5 text-green-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>Yes! Corporate training packages include follow-up support via email/chat for questions that arise as your team applies their new skills. We also offer optional ongoing consultation services.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-green-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">Can training be delivered remotely or does it need to be on-site?</h4>
-              <svg class="w-5 h-5 text-green-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>We offer both! On-site training is great for hands-on work with your actual systems. Remote training works well for distributed teams or when travel isn't feasible. Both formats are highly interactive and effective.</p>
-            </div>
-          </details>
-        </div>
-
-        <div class="bg-gray-900 rounded-xl border border-green-800/50 overflow-hidden">
-          <details class="group">
-            <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
-              <h4 class="text-lg font-semibold text-white">What if our pentester says thick client testing is "too hard"?</h4>
-              <svg class="w-5 h-5 text-green-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </summary>
-            <div class="px-6 pb-6 text-gray-400">
-              <p>That's exactly why we exist! Most pentesters focus only on web apps. We specialize in teaching thick client, embedded, and mobile security—areas where external expertise is rare and expensive. Train your team to handle what others won't.</p>
-            </div>
-          </details>
-        </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>

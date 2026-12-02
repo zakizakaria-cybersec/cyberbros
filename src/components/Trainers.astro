@@ -1,0 +1,26 @@
+---
+import TrainerCard from "./TrainerCard.astro";
+import { trainers, showTrainers } from "../data/trainers";
+---
+
+{showTrainers && (
+<section id="trainers" class="section scroll-mt-16">
+  <div class="container-x">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Your trainers</p>
+        <h2 class="h-section mt-5">Taught by practitioners in the field.</h2>
+        <p class="lead mt-5">
+          Every session is led by someone who does this work day to day, so what your team learns reflects how
+          systems are actually attacked and defended.
+        </p>
+      </div>
+      <a href="/about" class="link-arrow shrink-0">About CyberBros <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {trainers.map((t) => <TrainerCard trainer={t} />)}
+    </div>
+  </div>
+</section>
+)}

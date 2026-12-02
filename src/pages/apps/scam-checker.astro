@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
 import {
   SocialShare,
   WhatsAppShareButton,
@@ -11,7 +12,7 @@ import {
 } from 'astro-social-share';
 ---
 
-<MainLayout 
+<MainLayout theme="dark"
   title="Universal Scam Checker - CyberBros | For Buyers, Sellers & Investors" 
   description="Free scam detection tool for any transaction. Check for red flags whether you're buying, selling, investing, or receiving payment. Covers WhatsApp group scams, payment fraud, and more."
   canonicalURL={new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href}
@@ -872,6 +873,20 @@ import {
                   <span class="underline">SSM Business Search</span>
                 </a>
               </div>
+            </div>
+
+            <!-- Training CTA: turn tool users into enquiries -->
+            <div class="rounded-lg border border-[#263244] bg-[#16202e] p-4 sm:p-5">
+              <h3 class="text-white font-semibold text-sm sm:text-base mb-1">Is your team trained to spot scams like this?</h3>
+              <p class="text-gray-300 text-xs sm:text-sm mb-3">
+                We run scam and security awareness talks for organisations, universities and community groups.
+                Your first session is complimentary, subject to trainer availability.
+              </p>
+              <a href="/?interest=free&topic=Scam%20and%20security%20awareness%20talk#contact"
+                 data-track="Scam awareness talk" data-track-location="scam_result"
+                 class="inline-flex items-center gap-2 rounded bg-white px-4 py-2 text-sm font-medium text-[#0c1420] hover:bg-[#e9edf3]">
+                Request a free awareness talk <span aria-hidden="true">→</span>
+              </a>
             </div>
 
             <!-- Action Buttons -->
@@ -2485,7 +2500,10 @@ import {
         </li>`
       ).join('');
       
+      (window as any).cbTrack?.('scam_check_complete', { label: riskLevel.replace(/[^A-Z ]/g, '').trim() });
       }, 1500); // End of setTimeout for displaying results
     }
   </script>
+
+  <Footer />
 </MainLayout>

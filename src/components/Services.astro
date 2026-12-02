@@ -1,65 +1,58 @@
 ---
+import Glyph from "./art/Glyph.astro";
+
+const services = [
+  {
+    label: "Talks & seminars",
+    icon: "talk",
+    title: "Security awareness talks",
+    body: "Clear, current briefings on the threat landscape and good security practice, pitched for students, staff or leadership.",
+    detail: "From one hour",
+  },
+  {
+    label: "Workshops",
+    icon: "workshop",
+    title: "Hands-on workshops",
+    body: "Lab-based sessions built around your technology stack, from fundamentals to specialist topics like thick client or firmware analysis.",
+    detail: "Half-day to multi-day",
+  },
+  {
+    label: "Advisory",
+    icon: "advisory",
+    title: "Security consultation",
+    body: "Practical guidance on security strategy, tooling and setting up an in-house security testing capability.",
+    detail: "Scoped per engagement",
+  },
+];
 ---
 
-<section id="services" class="relative py-24 px-6 bg-gradient-to-b from-black via-gray-950 to-black overflow-hidden">
-  <!-- Glowing orbs -->
-  <div class="absolute top-1/2 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-  
-  <div class="relative max-w-6xl mx-auto z-10">
-    <!-- Section badge -->
-    <div class="flex justify-center mb-6">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/10 to-indigo-500/10 border border-purple-500/20 backdrop-blur-sm">
-        <span class="text-sm font-medium text-purple-300">What We Offer</span>
-      </div>
+<section id="services" class="section scroll-mt-16 bg-canvas">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Services</p>
+      <h2 class="h-section mt-5">Formats that fit how your organisation learns.</h2>
+      <p class="lead mt-5">
+        Every engagement is tailored to the audience, their current skill level and the systems they work with.
+      </p>
     </div>
-    
-    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">
-      <span class="bg-gradient-to-r from-white via-purple-200 to-indigo-200 bg-clip-text text-transparent">
-        Core Services
-      </span>
-    </h2>
-    <p class="text-gray-300 text-center text-lg mb-16 max-w-2xl mx-auto">Expert cybersecurity services tailored to your needs</p>
-    
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="relative group bg-gradient-to-br from-gray-900/70 to-gray-950/70 p-8 rounded-2xl border border-gray-700/50 hover:border-purple-500/50 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/20">
-        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <div class="relative">
-          <div class="w-14 h-14 bg-gradient-to-br from-purple-600/40 to-indigo-600/40 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-            </svg>
-          </div>
-          <h4 class="text-2xl font-semibold text-white mb-3">Security Awareness Talks</h4>
-          <p class="text-gray-400">Engaging presentations on cybersecurity trends, threat landscape, and security best practices for all staff levels.</p>
-        </div>
-      </div>
 
-      <div class="relative group bg-gradient-to-br from-gray-900/70 to-gray-950/70 p-8 rounded-2xl border border-gray-700/50 hover:border-indigo-500/50 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/20">
-        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <div class="relative">
-          <div class="w-14 h-14 bg-gradient-to-br from-indigo-600/40 to-purple-600/40 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-            </svg>
+    <div class="mt-14 grid gap-px overflow-hidden rounded border border-line bg-line md:grid-cols-3">
+      {services.map((s) => (
+        <article class="flex flex-col bg-paper p-8">
+          <div class="flex items-start justify-between">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">{s.label}</p>
+            <Glyph name={s.icon as any} class="h-10 w-10 text-accent" />
           </div>
-          <h4 class="text-2xl font-semibold text-white mb-3">Security Consultation</h4>
-          <p class="text-gray-400">Expert guidance on security strategy, tool selection, and establishing security testing programs within your organization.</p>
-        </div>
-      </div>
+          <h3 class="mt-4 text-xl font-semibold">{s.title}</h3>
+          <p class="mt-3 flex-1 text-[0.9375rem] leading-relaxed">{s.body}</p>
+          <p class="mt-6 border-t border-line pt-4 text-sm text-muted">{s.detail}</p>
+        </article>
+      ))}
+    </div>
 
-      <div class="relative group bg-gradient-to-br from-gray-900/70 to-gray-950/70 p-8 rounded-2xl border border-gray-700/50 hover:border-pink-500/50 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-pink-500/20">
-        <div class="absolute inset-0 bg-gradient-to-br from-pink-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <div class="relative">
-          <div class="w-14 h-14 bg-gradient-to-br from-pink-600/40 to-purple-600/40 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-            </svg>
-          </div>
-          <h4 class="text-2xl font-semibold text-white mb-3">Custom Workshops</h4>
-          <p class="text-gray-400">Tailored training workshops addressing your specific technology stack, applications, and security concerns.</p>
-        </div>
-      </div>
+    <div class="mt-8 flex flex-col gap-2 text-[0.9375rem] sm:flex-row sm:items-center sm:justify-between">
+      <p>Looking for a structured, multi-day programme?</p>
+      <a href="/training" class="link-arrow">Browse training programmes <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

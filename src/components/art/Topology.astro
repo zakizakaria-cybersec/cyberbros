@@ -1,0 +1,109 @@
+---
+/**
+ * Abstract network topology: grid nodes joined by orthogonal links,
+ * with a few highlighted routes. Generated deterministically from `seed`.
+ */
+import { rng } from "../../lib/art";
+
+interface Props {
+  seed?: string;
+  cols?: number;
+  rows?: number;
+  gap?: number;
+  base?: string;      // colour for ordinary links/nodes
+  highlight?: string; // colour for highlighted routes
+  routes?: number;
+  class?: string;
+}
+
+const {
+  seed = "cyberbros",
+  cols = 16,
+  rows = 10,
+  gap = 48,
+  base = "#3a4b63",
+  highlight = "#9db9e0",
+  routes = 3,
+  class: className = "",
+} = Astro.props;
+
+const r = rng(seed);
+const pad = gap / 2;
+const W = (cols - 1) * gap + pad * 2;
+const H = (rows - 1) * gap + pad * 2;
+
+const on: boolean[][] = Array.from({ length: rows }, () =>
+  Array.from({ length: cols }, () => r() < 0.62)
+);
+const key = (x: number, y: number) => `${x},${y}`;
+const edges = new Map<string, [number, number, number, number]>();
+const adj = new Map<string, string[]>();
+const link = (x1: number, y1: number, x2: number, y2: number) => {
+  const k = [key(x1, y1), key(x2, y2)].sort().join("|");
+  edges.set(k, [x1, y1, x2, y2]);
+  adj.set(key(x1, y1), [...(adj.get(key(x1, y1)) ?? []), key(x2, y2)]);
+  adj.set(key(x2, y2), [...(adj.get(key(x2, y2)) ?? []), key(x1, y1)]);
+};
+
+for (let y = 0; y < rows; y++) {
+  for (let x = 0; x < cols; x++) {
+    if (!on[y][x]) continue;
+    if (x + 1 < cols && on[y][x + 1] && r() < 0.55) link(x, y, x + 1, y);
+    if (y + 1 < rows && on[y + 1][x] && r() < 0.45) link(x, y, x, y + 1);
+  }
+}
+
+// Highlighted routes: random walks along existing links.
+const hot = new Set<string>();
+const hotNodes = new Set<string>();
+const starts = [...adj.keys()];
+for (let i = 0; i < routes && starts.length; i++) {
+  let cur = starts[Math.floor(r() * starts.length)];
+  let prev = "";
+  hotNodes.add(cur);
+  for (let step = 0; step < 9; step++) {
+    const next = (adj.get(cur) ?? []).filter((n) => n !== prev);
+    if (!next.length) break;
+    const n = next[Math.floor(r() * next.length)];
+    hot.add([cur, n].sort().join("|"));
+    prev = cur;
+    cur = n;
+    hotNodes.add(cur);
+  }
+}
+
+const px = (v: number) => pad + v * gap;
+const nodes: { x: number; y: number; hot: boolean; ring: boolean }[] = [];
+for (let y = 0; y < rows; y++)
+  for (let x = 0; x < cols; x++)
+    if (on[y][x] && adj.has(key(x, y)))
+      nodes.push({ x: px(x), y: px(y), hot: hotNodes.has(key(x, y)), ring: r() < 0.06 });
+---
+
+<svg
+  viewBox={`0 0 ${W} ${H}`}
+  class={className}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g stroke={base} stroke-width="1" fill="none">
+    {[...edges.entries()].filter(([k]) => !hot.has(k)).map(([, [x1, y1, x2, y2]]) => (
+      <line x1={px(x1)} y1={px(y1)} x2={px(x2)} y2={px(y2)} />
+    ))}
+  </g>
+  <g stroke={highlight} stroke-width="1.5" fill="none">
+    {[...edges.entries()].filter(([k]) => hot.has(k)).map(([, [x1, y1, x2, y2]]) => (
+      <line x1={px(x1)} y1={px(y1)} x2={px(x2)} y2={px(y2)} />
+    ))}
+  </g>
+  {nodes.map((n) =>
+    n.hot ? (
+      <rect x={n.x - 3.5} y={n.y - 3.5} width="7" height="7" fill={highlight} />
+    ) : n.ring ? (
+      <circle cx={n.x} cy={n.y} r="6" fill="none" stroke={highlight} stroke-opacity="0.6" />
+    ) : (
+      <rect x={n.x - 2} y={n.y - 2} width="4" height="4" fill={base} />
+    )
+  )}
+</svg>

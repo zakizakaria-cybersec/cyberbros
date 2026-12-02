@@ -1,0 +1,118 @@
+---
+/**
+ * Cover artwork for a training programme, drawn on the dark ink surface.
+ * "embedded" -> chip with fanned-out traces, "ai" -> layered network,
+ * anything else -> network topology.
+ */
+import { rng } from "../../lib/art";
+import Topology from "./Topology.astro";
+
+interface Props {
+  kind: string;
+  class?: string;
+}
+const { kind, class: className = "" } = Astro.props;
+
+const W = 600;
+const H = 340;
+const BASE = "#34445b";
+const MID = "#5a7090";
+const HI = "#9db9e0";
+const r = rng(kind);
+
+// Background dot grid
+const dots: [number, number][] = [];
+for (let x = 20; x < W; x += 20) for (let y = 20; y < H; y += 20) dots.push([x, y]);
+
+// --- Embedded: chip + traces ---
+type Trace = { d: string; hot: boolean; pad: [number, number] };
+const traces: Trace[] = [];
+const cx = W / 2, cy = H / 2, cs = 84;
+if (kind === "embedded") {
+  const pins = 6;
+  for (let i = 0; i < pins; i++) {
+    const o = -cs / 2 + (cs / (pins + 1)) * (i + 1);
+    const sides: [number, number, number, number][] = [
+      [cx + o, cy - cs / 2, 0, -1],
+      [cx + o, cy + cs / 2, 0, 1],
+      [cx - cs / 2, cy + o, -1, 0],
+      [cx + cs / 2, cy + o, 1, 0],
+    ];
+    for (const [sx, sy, dx, dy] of sides) {
+      const l1 = 18 + r() * 40;
+      const bend = (r() < 0.5 ? -1 : 1) * (10 + r() * 50);
+      const l2 = 30 + r() * 120;
+      const x1 = sx + dx * l1, y1 = sy + dy * l1;
+      // bend 45° then continue straight
+      const x2 = x1 + (dx === 0 ? bend : dx * Math.abs(bend));
+      const y2 = y1 + (dy === 0 ? bend : dy * Math.abs(bend));
+      const x3 = x2 + dx * l2, y3 = y2 + dy * l2;
+      traces.push({ d: `M${sx} ${sy}L${x1} ${y1}L${x2} ${y2}L${x3} ${y3}`, hot: r() < 0.18, pad: [x3, y3] });
+    }
+  }
+}
+
+// --- AI: layered network ---
+const layers = [3, 5, 6, 5, 3];
+const lx = (i: number) => 90 + i * ((W - 180) / (layers.length - 1));
+const ly = (n: number, j: number) => H / 2 + (j - (n - 1) / 2) * 46;
+const links: { x1: number; y1: number; x2: number; y2: number; hot: boolean }[] = [];
+const hotNodes = new Set<string>();
+if (kind === "ai") {
+  // pick a few "activation" paths first
+  const paths = Array.from({ length: 3 }, () => layers.map((n) => Math.floor(r() * n)));
+  paths.forEach((p) => p.forEach((j, i) => hotNodes.add(`${i}-${j}`)));
+  for (let i = 0; i < layers.length - 1; i++)
+    for (let a = 0; a < layers[i]; a++)
+      for (let b = 0; b < layers[i + 1]; b++) {
+        const hot = paths.some((p) => p[i] === a && p[i + 1] === b);
+        if (hot || r() < 0.5)
+          links.push({ x1: lx(i), y1: ly(layers[i], a), x2: lx(i + 1), y2: ly(layers[i + 1], b), hot });
+      }
+}
+---
+
+<div class={`relative overflow-hidden bg-ink ${className}`}>
+  {kind === "embedded" || kind === "ai" ? (
+    <svg viewBox={`0 0 ${W} ${H}`} class="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g fill={BASE}>{dots.map(([x, y]) => <rect x={x - 0.75} y={y - 0.75} width="1.5" height="1.5" />)}</g>
+
+      {kind === "embedded" && (
+        <>
+          <g fill="none" stroke-width="1.25">
+            {traces.map((t) => <path d={t.d} stroke={t.hot ? HI : MID} stroke-opacity={t.hot ? 1 : 0.7} />)}
+          </g>
+          {traces.map((t) => (
+            <circle cx={t.pad[0]} cy={t.pad[1]} r="3.5" fill="#0c1420" stroke={t.hot ? HI : MID} stroke-width="1.25" />
+          ))}
+          <rect x={cx - cs / 2} y={cy - cs / 2} width={cs} height={cs} fill="#16202e" stroke={HI} stroke-width="1.5" />
+          <rect x={cx - 20} y={cy - 20} width="40" height="40" fill="none" stroke={MID} />
+          <circle cx={cx - cs / 2 + 10} cy={cy - cs / 2 + 10} r="2.5" fill={HI} />
+        </>
+      )}
+
+      {kind === "ai" && (
+        <>
+          <g stroke-width="1">
+            {links.filter((l) => !l.hot).map((l) => <line {...l} stroke={BASE} />)}
+            {links.filter((l) => l.hot).map((l) => <line {...l} stroke={HI} stroke-width="1.5" />)}
+          </g>
+          {layers.map((n, i) =>
+            Array.from({ length: n }, (_, j) => (
+              <circle
+                cx={lx(i)}
+                cy={ly(n, j)}
+                r={hotNodes.has(`${i}-${j}`) ? 6 : 5}
+                fill={hotNodes.has(`${i}-${j}`) ? HI : "#0c1420"}
+                stroke={hotNodes.has(`${i}-${j}`) ? HI : MID}
+                stroke-width="1.5"
+              />
+            ))
+          )}
+        </>
+      )}
+    </svg>
+  ) : (
+    <Topology seed={kind} cols={13} rows={8} gap={48} class="h-full w-full" />
+  )}
+</div>

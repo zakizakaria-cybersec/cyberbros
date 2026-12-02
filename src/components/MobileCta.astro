@@ -1,0 +1,39 @@
+---
+/** Sticky bottom bar on phones: appears once the visitor scrolls past the first screen. */
+const WA = "https://wa.me/601131822616?text=Hi%20CyberBros%2C%20I%27d%20like%20to%20ask%20about%20your%20cybersecurity%20training.";
+---
+
+<div id="mobileCta" class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-white/95 px-4 py-3 backdrop-blur transition-transform duration-200 lg:hidden" aria-hidden="true">
+  <div class="flex gap-2">
+    <a href="/?interest=free#contact" data-interest="free" data-track="Book a free session" data-track-location="sticky_mobile" class="btn btn-primary flex-1 js-contact-link" tabindex="-1">
+      Book a free session
+    </a>
+    <a href={WA} target="_blank" rel="noopener noreferrer" data-track-location="sticky_mobile" class="btn btn-secondary !px-4" aria-label="WhatsApp" tabindex="-1">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.87 9.87 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.23 8.24c0 4.55-3.7 8.24-8.24 8.24Z"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById("mobileCta");
+  // On pages that have their own contact section, stay on the page.
+  if (document.getElementById("contact")) {
+    document.querySelectorAll<HTMLAnchorElement>(".js-contact-link").forEach((a) => (a.href = "#contact"));
+  }
+  if (bar) {
+    const links = bar.querySelectorAll("a");
+    const contact = document.getElementById("contact");
+    const update = () => {
+      const pastHero = window.scrollY > window.innerHeight * 0.7;
+      // Hide while the contact section itself is on screen
+      const r = contact?.getBoundingClientRect();
+      const atContact = r ? r.top < window.innerHeight && r.bottom > 0 : false;
+      const show = pastHero && !atContact;
+      bar.classList.toggle("translate-y-full", !show);
+      bar.setAttribute("aria-hidden", String(!show));
+      links.forEach((l) => l.setAttribute("tabindex", show ? "0" : "-1"));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+</script>

@@ -4,16 +4,15 @@
 ---
 
 <div id="cookieConsent" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-50 hidden">
-  <div class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-700 rounded-xl shadow-2xl backdrop-blur-sm">
+  <div class="border border-line rounded bg-paper shadow-lg shadow-ink/10">
     <div class="px-5 py-4">
       <div class="flex flex-col gap-3">
         <!-- Cookie Icon and Text -->
         <div class="flex items-start gap-3">
-          <div class="flex-shrink-0 text-2xl">🍪</div>
           <div class="flex-1">
-            <p class="text-gray-300 text-sm leading-relaxed">
+            <p class="text-body text-sm leading-relaxed">
               We use cookies to improve your experience. Essential cookies keep things running smoothly. 
-              <a href="/privacy-policy" class="text-indigo-400 hover:text-indigo-300 underline">Learn more</a>
+              <a href="/privacy-policy" class="text-accent hover:text-accent-dark underline">Learn more</a>
             </p>
           </div>
         </div>
@@ -22,19 +21,19 @@
         <div class="flex flex-wrap gap-2">
           <button 
             id="cookieAccept" 
-            class="flex-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg transition"
+            class="flex-1 px-4 py-2 bg-accent hover:bg-accent-dark text-white text-sm font-medium rounded transition"
           >
             Accept
           </button>
           <button 
             id="cookieSettings" 
-            class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-sm font-medium rounded-lg transition border border-gray-600"
+            class="px-4 py-2 bg-canvas hover:bg-canvas text-ink text-sm font-medium rounded transition border border-line"
           >
             Settings
           </button>
           <button 
             id="cookieReject" 
-            class="px-4 py-2 text-gray-400 hover:text-gray-300 text-sm font-medium transition"
+            class="px-4 py-2 text-muted hover:text-body text-sm font-medium transition"
           >
             Decline
           </button>
@@ -47,34 +46,33 @@
 <!-- Cookie Settings Modal -->
 <div id="cookieSettingsModal" class="fixed inset-0 z-50 hidden">
   <!-- Backdrop -->
-  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+  <div class="absolute inset-0 bg-ink/60"></div>
   
   <!-- Modal -->
   <div class="relative min-h-screen flex items-center justify-center p-4">
-    <div class="bg-gradient-to-br from-gray-900 to-gray-950 border border-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="border border-line rounded max-w-2xl w-full max-h-[90vh] overflow-y-auto bg-paper">
       <!-- Header -->
-      <div class="sticky top-0 bg-gradient-to-r from-gray-900 to-gray-950 border-b border-gray-800 px-6 py-4">
+      <div class="sticky top-0 border-b border-line px-6 py-4 bg-paper">
         <div class="flex items-center justify-between">
-          <h2 class="text-2xl font-bold text-white">Cookie Preferences</h2>
-          <button id="closeModal" class="text-gray-400 hover:text-white transition text-2xl">×</button>
+          <h2 class="text-xl font-semibold text-ink">Cookie preferences</h2>
+          <button id="closeModal" class="text-muted hover:text-ink transition text-2xl">×</button>
         </div>
       </div>
       
       <!-- Content -->
       <div class="px-6 py-6 space-y-6">
-        <p class="text-gray-300 text-sm leading-relaxed">
+        <p class="text-body text-sm leading-relaxed">
           We use cookies to improve your experience on our website. You can choose which types of cookies to allow. 
           Note that blocking some types of cookies may impact your experience on our site.
         </p>
         
         <!-- Essential Cookies -->
-        <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-5">
+        <div class="bg-paper border border-line rounded p-5">
           <div class="flex items-start justify-between mb-3">
             <div class="flex items-center gap-3">
-              <span class="text-2xl">🔒</span>
               <div>
-                <h3 class="text-white font-semibold">Essential Cookies</h3>
-                <span class="text-xs text-gray-400 bg-gray-800 px-2 py-1 rounded">Always Active</span>
+                <h3 class="text-ink font-semibold">Essential Cookies</h3>
+                <span class="text-xs text-muted bg-canvas px-2 py-1 rounded">Always Active</span>
               </div>
             </div>
             <div class="flex items-center">
@@ -82,23 +80,22 @@
                 type="checkbox" 
                 checked 
                 disabled 
-                class="w-5 h-5 text-indigo-600 bg-gray-700 border-gray-600 rounded cursor-not-allowed"
+                class="w-5 h-5 text-accent bg-canvas border-line rounded cursor-not-allowed"
               />
             </div>
           </div>
-          <p class="text-gray-400 text-sm leading-relaxed ml-11">
+          <p class="text-muted text-sm leading-relaxed">
             These cookies are necessary for the website to function and cannot be disabled. They are usually set in response to actions you take, such as security settings, login, and form submissions.
           </p>
         </div>
         
         <!-- Analytics Cookies -->
-        <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-5">
+        <div class="bg-paper border border-line rounded p-5">
           <div class="flex items-start justify-between mb-3">
             <div class="flex items-center gap-3">
-              <span class="text-2xl">📊</span>
               <div>
-                <h3 class="text-white font-semibold">Analytics Cookies</h3>
-                <span class="text-xs text-gray-500">Optional</span>
+                <h3 class="text-ink font-semibold">Analytics Cookies</h3>
+                <span class="text-xs text-muted">Optional</span>
               </div>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
@@ -107,22 +104,21 @@
                 id="analyticsToggle" 
                 class="sr-only peer"
               />
-              <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+              <div class="w-11 h-6 bg-[#cfd4db] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent-soft rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
             </label>
           </div>
-          <p class="text-gray-400 text-sm leading-relaxed ml-11">
+          <p class="text-muted text-sm leading-relaxed">
             These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously. This helps us improve the website's usability and content.
           </p>
         </div>
         
         <!-- Preference Cookies -->
-        <div class="bg-gray-900/50 border border-gray-800 rounded-lg p-5">
+        <div class="bg-paper border border-line rounded p-5">
           <div class="flex items-start justify-between mb-3">
             <div class="flex items-center gap-3">
-              <span class="text-2xl">⚙️</span>
               <div>
-                <h3 class="text-white font-semibold">Preference Cookies</h3>
-                <span class="text-xs text-gray-500">Optional</span>
+                <h3 class="text-ink font-semibold">Preference Cookies</h3>
+                <span class="text-xs text-muted">Optional</span>
               </div>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
@@ -131,27 +127,27 @@
                 id="preferenceToggle" 
                 class="sr-only peer"
               />
-              <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+              <div class="w-11 h-6 bg-[#cfd4db] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent-soft rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
             </label>
           </div>
-          <p class="text-gray-400 text-sm leading-relaxed ml-11">
+          <p class="text-muted text-sm leading-relaxed">
             These cookies enable the website to remember choices you make (such as language or region) and provide enhanced, personalized features for future visits.
           </p>
         </div>
         
         <!-- Info Box -->
-        <div class="bg-indigo-900/20 border border-indigo-700/30 rounded-lg p-4">
-          <p class="text-indigo-300 text-sm">
-            <strong>💡 Note:</strong> You can change your cookie preferences at any time by clicking the cookie icon at the bottom of any page.
+        <div class="bg-accent-soft border border-line rounded p-4">
+          <p class="text-accent text-sm">
+            <strong> Note:</strong> You can change your cookie preferences at any time by clicking the cookie icon at the bottom of any page.
           </p>
         </div>
       </div>
       
       <!-- Footer -->
-      <div class="sticky bottom-0 bg-gradient-to-r from-gray-900 to-gray-950 border-t border-gray-800 px-6 py-4 flex flex-col sm:flex-row gap-3 justify-end">
+      <div class="sticky bottom-0 border-t border-line px-6 py-4 flex flex-col sm:flex-row gap-3 justify-end bg-paper">
         <button 
           id="savePreferences" 
-          class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-lg transition shadow-lg"
+          class="px-6 py-2.5 text-white font-semibold rounded transition bg-accent"
         >
           Save Preferences
         </button>
@@ -159,15 +155,6 @@
     </div>
   </div>
 </div>
-
-<!-- Cookie Settings Button (Fixed, appears after consent is given) -->
-<button 
-  id="cookieSettingsButton" 
-  class="fixed bottom-4 left-4 z-40 bg-gray-900 hover:bg-gray-800 text-white p-3 rounded-full shadow-lg border border-gray-700 transition hidden"
-  title="Cookie Settings"
->
-  🍪
-</button>
 
 <script>
   // Cookie Consent Management

@@ -7,6 +7,13 @@
 		"DIFY_API_URL": "http://dify.jeki.uk/v1/workflows/run"
 	},
 	// Add this to your wrangler.jsonc
+	// First-party event tracking (CTA clicks, form submits). See src/pages/api/track.ts
+	"analytics_engine_datasets": [
+		{
+			"binding": "EVENTS",
+			"dataset": "cyberbros_events"
+		}
+	],
 	"kv_namespaces": [
 		{
 			"binding": "SCAM_CHECKER_KV",

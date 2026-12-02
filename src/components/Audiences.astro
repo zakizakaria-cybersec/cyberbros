@@ -1,0 +1,55 @@
+---
+import Glyph from "./art/Glyph.astro";
+
+const audiences = [
+  {
+    icon: "university",
+    title: "Universities & educators",
+    body: "Guest talks, seminars and lab workshops that connect coursework to real security practice.",
+    links: [
+      { href: "#contact", label: "Book a complimentary talk", interest: "free" },
+      { href: "/training", label: "See training programmes" },
+    ],
+  },
+  {
+    icon: "organisation",
+    title: "SMEs & enterprise teams",
+    body: "Awareness programmes for staff and specialist training for developers and security teams.",
+    links: [
+      { href: "#services", label: "Explore services" },
+      { href: "#contact", label: "Request a quote", interest: "quote" },
+    ],
+  },
+  {
+    icon: "individual",
+    title: "Students & professionals",
+    body: "Build specialist, hands-on skills in areas that are in short supply in the market.",
+    links: [
+      { href: "/training", label: "Browse courses" },
+      { href: "#contact", label: "Ask about upcoming sessions", interest: "other", topic: "Training for individuals" },
+    ],
+  },
+];
+---
+
+<section class="border-b border-line bg-paper" aria-labelledby="audiences-title">
+  <div class="container-x py-14 md:py-16">
+    <h2 id="audiences-title" class="font-mono text-xs font-medium uppercase tracking-[0.08em] !text-muted">Who we work with</h2>
+    <div class="mt-8 grid gap-px overflow-hidden rounded border border-line bg-line md:grid-cols-3">
+      {audiences.map((a) => (
+        <div class="flex flex-col bg-paper p-7">
+          <Glyph name={a.icon as any} class="h-9 w-9 text-accent" />
+          <h3 class="mt-5 text-lg font-semibold">{a.title}</h3>
+          <p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed">{a.body}</p>
+          <ul class="mt-6 space-y-2 border-t border-line pt-4 text-[0.9375rem]">
+            {a.links.map((l) => (
+              <li>
+                <a href={l.href} data-interest={l.interest} data-topic={(l as any).topic} data-track={l.label} data-track-location={`audience:${a.icon}`} class="link-arrow py-1">{l.label} <span aria-hidden="true">→</span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

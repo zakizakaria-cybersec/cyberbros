@@ -1,0 +1,35 @@
+---
+import Topology from "./art/Topology.astro";
+import type { Trainer } from "../data/trainers";
+
+interface Props {
+  trainer: Trainer;
+  compact?: boolean;
+}
+const { trainer: t, compact = false } = Astro.props;
+---
+
+<article class="card flex flex-col overflow-hidden">
+  {!compact && (
+    <div class="relative h-40 overflow-hidden bg-ink" aria-hidden="true">
+      <Topology seed={t.id} cols={12} rows={5} gap={40} routes={2} class="absolute inset-0 h-full w-full" />
+      <div class="absolute bottom-4 left-6 flex h-14 w-14 items-center justify-center rounded-full border border-ink-line bg-ink-2 font-mono text-base font-medium tracking-wider text-white">{t.initials}</div>
+    </div>
+  )}
+  <div class={`flex flex-1 flex-col ${compact ? "p-6" : "p-6"}`}>
+    {compact && (
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-ink font-mono text-sm font-medium tracking-wider text-white" aria-hidden="true">{t.initials}</div>
+    )}
+    <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">{t.focus}</p>
+    <h3 class="mt-2 text-lg font-semibold">{t.name}</h3>
+    <p class="text-sm text-muted">{t.role}</p>
+    {!compact && <p class="mt-4 flex-1 text-[0.9375rem] leading-relaxed">{t.bio}</p>}
+    <p class="mt-4 text-sm text-ink">{t.experience}</p>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {t.credentials.map((c) => <li class="tag">{c}</li>)}
+    </ul>
+    {t.linkedin && (
+      <a href={t.linkedin} target="_blank" rel="noopener noreferrer" class="link-arrow mt-5 text-sm">LinkedIn profile <span aria-hidden="true">↗</span></a>
+    )}
+  </div>
+</article>

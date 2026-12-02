@@ -1,236 +1,66 @@
 ---
+import Topology from "./art/Topology.astro";
+
+const steps = [
+  { n: "01", title: "Complimentary first session", body: "A seminar, talk or workshop for your team, at no cost." },
+  { n: "02", title: "Tailored proposal", body: "Scope, format and a quote built around your audience." },
+  { n: "03", title: "Ongoing programme", body: "Deeper, hands-on training as your team's needs grow." },
+];
 ---
 
-<section class="relative bg-black text-white py-24 px-6 text-center overflow-hidden">
-  <!-- Animated gradient background -->
-  <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/20 via-purple-900/20 to-pink-900/20 animate-gradient"></div>
-  
-  <!-- Grid overlay -->
-  <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
-  
-  <!-- Glowing orbs -->
-  <div class="absolute top-20 left-1/4 w-72 h-72 bg-indigo-500/30 rounded-full blur-3xl animate-pulse-slow"></div>
-  <div class="absolute bottom-20 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slower"></div>
-  
-  <!-- Floating particles -->
-  <div class="absolute inset-0 overflow-hidden">
-    <div class="particle particle-1"></div>
-    <div class="particle particle-2"></div>
-    <div class="particle particle-3"></div>
-    <div class="particle particle-4"></div>
-    <div class="particle particle-5"></div>
+<section class="on-dark relative overflow-hidden bg-ink text-[#c3cad4]">
+  <!-- Abstract network artwork -->
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[62%] [mask-image:linear-gradient(to_right,transparent,black_35%)] opacity-50 lg:opacity-100">
+    <Topology seed="hero" cols={20} rows={14} gap={46} class="h-full w-full" />
   </div>
-  
-  <div class="relative max-w-5xl mx-auto z-10">
-    <!-- Badge -->
-    <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/30 backdrop-blur-sm animate-fade-in-down">
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-      </span>
-      <span class="text-sm font-medium text-indigo-300">Specialized Cybersecurity Training</span>
+  <div class="container-x relative grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7">
+      <p class="eyebrow">Security training · Kuala Lumpur</p>
+      <h1 class="h-display mt-6 !text-white">
+        Specialist security training, taught by people who do the work.
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed">
+        We train universities, SMEs and enterprise teams in the areas most courses skip:
+        thick client, embedded, mobile and AI security. Practical, hands-on and shaped
+        around your systems.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href="#contact" data-interest="free" data-track="Book a free session" data-track-location="hero" class="btn btn-light">Book a complimentary session</a>
+        <a href="#first-session" data-track="How the free session works" data-track-location="hero" class="btn btn-ghost-dark">How the free session works</a>
+      </div>
+      <dl class="mt-14 grid max-w-xl grid-cols-2 gap-x-8 gap-y-5 border-t border-ink-line pt-8 text-sm sm:grid-cols-3">
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[#7f8a9a]">Delivery</dt>
+          <dd class="mt-1 text-white">On-site or online</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[#7f8a9a]">Coverage</dt>
+          <dd class="mt-1 text-white">Nationwide, Malaysia</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-xs uppercase tracking-[0.08em] text-[#7f8a9a]">Trainers</dt>
+          <dd class="mt-1 text-white">Active practitioners</dd>
+        </div>
+      </dl>
     </div>
-    
-    <!-- Main heading with gradient text -->
-    <h1 class="text-5xl md:text-7xl font-bold mb-8 animate-fade-in-up leading-tight">
-      <span class="bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">
-        Advanced Security Training
-      </span>
-      <br />
-      <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient-text">
-        for Specialized Systems
-      </span>
-    </h1>
-    
-    <!-- Subheading with glowing keywords -->
-    <p class="text-xl md:text-2xl text-gray-300 mb-6 animate-fade-in max-w-3xl mx-auto">
-      Master 
-      <span class="relative inline-block mx-2">
-        <span class="relative z-10 text-indigo-300 font-bold">Thick Client</span>
-        <span class="absolute inset-0 bg-indigo-500/20 blur-lg"></span>
-      </span>,
-      <span class="relative inline-block mx-2">
-        <span class="relative z-10 text-purple-300 font-bold">Embedded Systems</span>
-        <span class="absolute inset-0 bg-purple-500/20 blur-lg"></span>
-      </span>,
-      <span class="relative inline-block mx-2">
-        <span class="relative z-10 text-pink-300 font-bold">Mobile App</span>
-        <span class="absolute inset-0 bg-pink-500/20 blur-lg"></span>
-      </span> &
-      <span class="relative inline-block mx-2 group">
-        <span class="relative z-10 text-red-300 font-bold animate-pulse">AI Security</span>
-        <span class="absolute inset-0 bg-red-500/30 blur-lg group-hover:bg-red-400/40 transition-colors"></span>
-      </span>
-      —skills that set you apart.
-    </p>
-    
-    <p class="text-lg text-gray-400 mb-12 animate-fade-in-delay max-w-2xl mx-auto">
-      Build in-house expertise or accelerate your cybersecurity career with specialized, hands-on training.
-    </p>
-    
-    <!-- CTA Buttons -->
-    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-fade-in-delay-2">
-      <a href="#contact" class="group relative px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg font-semibold text-white overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-indigo-500/50">
-        <span class="relative z-10 flex items-center justify-center gap-2">
-          Start Your Journey
-          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-          </svg>
-        </span>
-        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-      </a>
-      
-      <a href="#services" class="group px-8 py-4 bg-white/5 backdrop-blur-sm rounded-lg font-semibold text-white border border-white/10 hover:bg-white/10 hover:border-indigo-500/50 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-        Explore Courses
-      </a>
-    </div>
-    
-    <!-- Location badge -->
-    <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-black/40 backdrop-blur-md border border-gray-700/50 text-gray-300 text-sm animate-fade-in-delay-3">
-      <span class="text-2xl">🇲🇾</span>
-      <span class="border-l border-gray-700 pl-3">
-        Based in Kuala Lumpur, serving Malaysia nationwide
-      </span>
-      <span class="hidden sm:inline border-l border-gray-700 pl-3">
-        On-site & online training available
-      </span>
-    </div>
+
+    <aside class="lg:col-span-5 lg:pt-2" aria-label="How engagements start">
+      <div class="rounded border border-ink-line bg-ink-2/95 shadow-2xl shadow-black/30 backdrop-blur-sm">
+        <div class="border-b border-ink-line px-6 py-4">
+          <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent-light">How we work with you</p>
+        </div>
+        <ol>
+          {steps.map((s, i) => (
+            <li class={`flex gap-5 px-6 py-5 ${i > 0 ? "border-t border-ink-line" : ""}`}>
+              <span class="font-mono text-sm text-[#7f8a9a]">{s.n}</span>
+              <div>
+                <p class="font-medium text-white">{s.title}</p>
+                <p class="mt-1 text-sm leading-relaxed">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </aside>
   </div>
 </section>
-
-<style>
-  @keyframes gradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-  
-  @keyframes gradient-text {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-  
-  @keyframes pulse-slow {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.1); }
-  }
-  
-  @keyframes pulse-slower {
-    0%, 100% { opacity: 0.2; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.15); }
-  }
-  
-  @keyframes fade-in-down {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  
-  @keyframes fade-in-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) translateX(0px); }
-    33% { transform: translateY(-20px) translateX(10px); }
-    66% { transform: translateY(-10px) translateX(-10px); }
-  }
-  
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 15s ease infinite;
-  }
-  
-  .animate-gradient-text {
-    background-size: 200% 200%;
-    animation: gradient-text 8s ease infinite;
-  }
-  
-  .animate-pulse-slow {
-    animation: pulse-slow 4s ease-in-out infinite;
-  }
-  
-  .animate-pulse-slower {
-    animation: pulse-slower 6s ease-in-out infinite;
-  }
-  
-  .animate-fade-in-down {
-    animation: fade-in-down 0.8s ease-out;
-  }
-  
-  .animate-fade-in-up {
-    animation: fade-in-up 0.8s ease-out 0.2s backwards;
-  }
-  
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out 0.4s backwards;
-  }
-  
-  .animate-fade-in-delay {
-    animation: fade-in 0.8s ease-out 0.6s backwards;
-  }
-  
-  .animate-fade-in-delay-2 {
-    animation: fade-in 0.8s ease-out 0.8s backwards;
-  }
-  
-  .animate-fade-in-delay-3 {
-    animation: fade-in 0.8s ease-out 1s backwards;
-  }
-  
-  .bg-grid-pattern {
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  
-  .particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: linear-gradient(45deg, #818cf8, #c084fc);
-    border-radius: 50%;
-    box-shadow: 0 0 10px rgba(129, 140, 248, 0.5);
-    animation: float 6s ease-in-out infinite;
-  }
-  
-  .particle-1 {
-    top: 20%;
-    left: 10%;
-    animation-delay: 0s;
-    animation-duration: 8s;
-  }
-  
-  .particle-2 {
-    top: 60%;
-    left: 80%;
-    animation-delay: 2s;
-    animation-duration: 10s;
-  }
-  
-  .particle-3 {
-    top: 80%;
-    left: 20%;
-    animation-delay: 4s;
-    animation-duration: 7s;
-  }
-  
-  .particle-4 {
-    top: 30%;
-    left: 70%;
-    animation-delay: 1s;
-    animation-duration: 9s;
-  }
-  
-  .particle-5 {
-    top: 50%;
-    left: 50%;
-    animation-delay: 3s;
-    animation-duration: 11s;
-  }
-</style>

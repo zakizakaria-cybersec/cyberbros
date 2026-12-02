@@ -11,13 +11,13 @@ import Navigation from '../components/Navigation.astro';
   <Navigation />
   
   <!-- Hero Section -->
-  <section class="bg-gradient-to-br from-gray-900 via-black to-gray-900 py-20">
+  <section class="py-20 bg-paper">
     <div class="max-w-7xl mx-auto px-6">
       <div class="text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
-          Free Security <span class="text-indigo-400">Tools & Apps</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-ink mb-6">
+          Free Security <span class="text-accent">Tools & Apps</span>
         </h1>
-        <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+        <p class="text-xl text-body max-w-3xl mx-auto">
           Empowering businesses with free, practical tools to protect themselves from scams, fraud, and security threats. 
           Our mission is to make cybersecurity accessible to everyone.
         </p>
@@ -26,39 +26,39 @@ import Navigation from '../components/Navigation.astro';
   </section>
 
   <!-- Tools Grid -->
-  <section class="py-16 bg-black">
+  <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-6">
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         
         <!-- Scam Checker Tool -->
-        <div class="bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 rounded-xl p-8 hover:border-indigo-500 transition-all duration-300 group">
+        <div class="border border-line rounded p-8 hover:border-ink transition-all group bg-paper">
           <div class="mb-6">
-            <div class="w-16 h-16 bg-indigo-600/20 rounded-xl flex items-center justify-center group-hover:bg-indigo-600/30 transition-colors">
-              <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-16 h-16 bg-accent-soft rounded flex items-center justify-center group-hover:bg-accent-soft transition-colors">
+              <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
             </div>
           </div>
-          <h3 class="text-2xl font-bold text-white mb-3">Scam Checker</h3>
-          <p class="text-gray-400 mb-6">
+          <h3 class="text-2xl font-bold text-ink mb-3">Scam Checker</h3>
+          <p class="text-muted mb-6">
             Protect yourself from scams before it's too late. Answer simple questions about any transaction—buying, 
             selling, investing, or job offers—and get an instant risk assessment with personalized safety recommendations.
           </p>
           <ul class="space-y-2 mb-6">
-            <li class="flex items-center text-gray-300">
-              <svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <li class="flex items-center text-body">
+              <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
               </svg>
               Too good to be true deals
             </li>
-            <li class="flex items-center text-gray-300">
-              <svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <li class="flex items-center text-body">
+              <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
               </svg>
               Suspicious requests or pressure
             </li>
-            <li class="flex items-center text-gray-300">
-              <svg class="w-5 h-5 text-green-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <li class="flex items-center text-body">
+              <svg class="w-5 h-5 text-accent mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
               </svg>
               Unusual payment methods
@@ -66,7 +66,7 @@ import Navigation from '../components/Navigation.astro';
           </ul>
           <a 
             href="/apps/scam-checker" 
-            class="inline-flex items-center justify-center w-full bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-500 transition-colors font-semibold"
+            class="inline-flex items-center justify-center w-full bg-accent text-white px-6 py-3 rounded hover:bg-accent-dark transition-colors font-semibold"
           >
             Use Tool
             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,36 +76,36 @@ import Navigation from '../components/Navigation.astro';
         </div>
 
         <!-- Placeholder for Future Tools -->
-        <div class="bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 rounded-xl p-8 opacity-60">
+        <div class="border border-line rounded p-8 opacity-60 bg-paper">
           <div class="mb-6">
-            <div class="w-16 h-16 bg-gray-700/20 rounded-xl flex items-center justify-center">
-              <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-16 h-16 bg-canvas rounded flex items-center justify-center">
+              <svg class="w-8 h-8 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
               </svg>
             </div>
           </div>
-          <h3 class="text-2xl font-bold text-gray-400 mb-3">Digital Footprint Scanner</h3>
-          <p class="text-gray-500 mb-6">
+          <h3 class="text-2xl font-bold text-muted mb-3">Digital Footprint Scanner</h3>
+          <p class="text-muted mb-6">
             Discover what personal information about you or your business is publicly exposed online and get actionable steps to reduce your digital risk.
           </p>
-          <div class="inline-flex items-center justify-center w-full bg-gray-700 text-gray-400 px-6 py-3 rounded-lg font-semibold cursor-not-allowed">
+          <div class="inline-flex items-center justify-center w-full bg-canvas text-muted px-6 py-3 rounded font-semibold cursor-not-allowed">
             Coming Soon
           </div>
         </div>
 
-        <div class="bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 rounded-xl p-8 opacity-60">
+        <div class="border border-line rounded p-8 opacity-60 bg-paper">
           <div class="mb-6">
-            <div class="w-16 h-16 bg-gray-700/20 rounded-xl flex items-center justify-center">
-              <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="w-16 h-16 bg-canvas rounded flex items-center justify-center">
+              <svg class="w-8 h-8 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
             </div>
           </div>
-          <h3 class="text-2xl font-bold text-gray-400 mb-3">Phishing Email Detector</h3>
-          <p class="text-gray-500 mb-6">
+          <h3 class="text-2xl font-bold text-muted mb-3">Phishing Email Detector</h3>
+          <p class="text-muted mb-6">
             Paste suspicious email content to check for common phishing indicators and malicious patterns.
           </p>
-          <div class="inline-flex items-center justify-center w-full bg-gray-700 text-gray-400 px-6 py-3 rounded-lg font-semibold cursor-not-allowed">
+          <div class="inline-flex items-center justify-center w-full bg-canvas text-muted px-6 py-3 rounded font-semibold cursor-not-allowed">
             Coming Soon
           </div>
         </div>
@@ -115,46 +115,46 @@ import Navigation from '../components/Navigation.astro';
   </section>
 
   <!-- Why Free Tools Section -->
-  <section class="py-16 bg-gradient-to-br from-gray-900 via-black to-gray-900">
+  <section class="py-16 bg-paper">
     <div class="max-w-4xl mx-auto px-6 text-center">
-      <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-ink mb-6">
         Why We Offer Free Tools
       </h2>
-      <p class="text-lg text-gray-300 mb-8">
+      <p class="text-lg text-body mb-8">
         At CyberBros, we believe cybersecurity should be accessible to everyone. These free tools are part of 
         our commitment to helping businesses protect themselves, regardless of their size or budget. 
         By empowering you with knowledge and practical tools, we contribute to a safer digital ecosystem for all.
       </p>
       <div class="grid md:grid-cols-3 gap-6 mt-12">
         <div>
-          <div class="text-indigo-400 text-4xl font-bold mb-2">100%</div>
-          <div class="text-gray-300">Free Forever</div>
+          <div class="text-accent text-4xl font-bold mb-2">100%</div>
+          <div class="text-body">Free Forever</div>
         </div>
         <div>
-          <div class="text-indigo-400 text-4xl font-bold mb-2">0</div>
-          <div class="text-gray-300">Data Collection</div>
+          <div class="text-accent text-4xl font-bold mb-2">No</div>
+          <div class="text-body">Sign-up or personal data required</div>
         </div>
         <div>
-          <div class="text-indigo-400 text-4xl font-bold mb-2 whitespace-nowrap">24/7</div>
-          <div class="text-gray-300">Available</div>
+          <div class="text-accent text-4xl font-bold mb-2 whitespace-nowrap">24/7</div>
+          <div class="text-body">Available</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CTA Section -->
-  <section class="py-16 bg-black border-t border-gray-800">
+  <section class="py-16 bg-paper border-t border-line">
     <div class="max-w-4xl mx-auto px-6 text-center">
-      <h2 class="text-3xl font-bold text-white mb-4">
+      <h2 class="text-3xl font-bold text-ink mb-4">
         Need Professional Cybersecurity Services?
       </h2>
-      <p class="text-lg text-gray-300 mb-8">
+      <p class="text-lg text-body mb-8">
         While our free tools provide basic protection, comprehensive security requires professional expertise. 
         Let us help secure your business with our full range of cybersecurity services.
       </p>
       <a 
-        href="/#contact" 
-        class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-500 transition-colors font-semibold"
+        href="/?interest=other#contact" 
+        class="inline-block bg-accent text-white px-8 py-3 rounded hover:bg-accent-dark transition-colors font-semibold"
       >
         Get in Touch
       </a>
